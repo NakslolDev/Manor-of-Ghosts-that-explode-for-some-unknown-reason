@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bbkcld0cgc12v"
+path="res://.godot/imported/Kevin MacLeod_ 8bit Dungeon Boss [3l7tuhHdke4].ogg-9a9c3a7a0563823e0b9128d5bb7730d4.oggvorbisstr"
+
+[deps]
+
+source_file="res://sounds/Kevin MacLeod_ 8bit Dungeon Boss [3l7tuhHdke4].ogg"
+dest_files=["res://.godot/imported/Kevin MacLeod_ 8bit Dungeon Boss [3l7tuhHdke4].ogg-9a9c3a7a0563823e0b9128d5bb7730d4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

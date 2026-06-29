@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cvj7k63p0ghmn"
+path="res://.godot/imported/Kevin MacLeod_ Kool Kats.ogg-26aff66b1b27ab6efffc7a7778b33f5a.oggvorbisstr"
+
+[deps]
+
+source_file="res://sounds/Kevin MacLeod_ Kool Kats.ogg"
+dest_files=["res://.godot/imported/Kevin MacLeod_ Kool Kats.ogg-26aff66b1b27ab6efffc7a7778b33f5a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

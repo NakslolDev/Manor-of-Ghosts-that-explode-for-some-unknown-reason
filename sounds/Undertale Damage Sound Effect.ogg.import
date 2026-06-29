@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c0olsotidr1ec"
+path="res://.godot/imported/Undertale Damage Sound Effect.ogg-234eaab1999e1d46f817cec4feb19922.oggvorbisstr"
+
+[deps]
+
+source_file="res://sounds/Undertale Damage Sound Effect.ogg"
+dest_files=["res://.godot/imported/Undertale Damage Sound Effect.ogg-234eaab1999e1d46f817cec4feb19922.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://dnrl850drst30"]
+
+[ext_resource type="Script" uid="uid://bmlqg6xi6lyge" path="res://Scenes/MainMenu/credits.gd" id="1_rugte"]
+[ext_resource type="Texture2D" uid="uid://b3858w0af2rqu" path="res://Textures/Background.png" id="2_0qugr"]
+[ext_resource type="Shader" uid="uid://4rw7stu11y1r" path="res://Shaders/blur.gdshader" id="3_cf7r7"]
+[ext_resource type="PackedScene" uid="uid://2wv382vinevv" path="res://Scenes/MainMenu/back_button.tscn" id="4_2dgy7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d5xgc"]
+shader = ExtResource("3_cf7r7")
+shader_parameter/blur_radius = 8
+shader_parameter/blur_scale = 3.0000001425
+shader_parameter/darkness = 0.8
+shader_parameter/desaturation = 0.0
+shader_parameter/fade_direction = 0
+shader_parameter/fade_cutoff = 1.0
+shader_parameter/fade_intensity = 2.0
+
+[node name="Credits" type="Control" unique_id=27733709]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_rugte")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1566986324]
+position = Vector2(960, 540)
+texture = ExtResource("2_0qugr")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1038540672]
+material = SubResource("ShaderMaterial_d5xgc")
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="BackButton" parent="." unique_id=1366739361 instance=ExtResource("4_2dgy7")]
+position = Vector2(120, 112)
+
+[node name="VScrollBar" type="ScrollContainer" parent="." unique_id=349244051]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08020833
+anchor_top = 0.11574074
+anchor_right = 0.9109375
+anchor_bottom = 0.92314816
+grow_horizontal = 2
+grow_vertical = 2
+vertical_scroll_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VScrollBar" unique_id=1093656568]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 100
+
+[node name="Label" type="Label" parent="VScrollBar/VBoxContainer" unique_id=49995909]
+custom_minimum_size = Vector2(793, 83)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Some things that require too much text... 
+Also, regular font since the pixel could be a bit
+awfull to read a lot..."
+horizontal_alignment = 1
+
+[node name="Jam" type="VBoxContainer" parent="VScrollBar/VBoxContainer" unique_id=700002201]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="VScrollBar/VBoxContainer/Jam" unique_id=457207109]
+custom_minimum_size = Vector2(793, 83)
+layout_mode = 2
+theme_override_font_sizes/font_size = 100
+text = "For the jam players"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="VScrollBar/VBoxContainer/Jam" unique_id=533129755]
+custom_minimum_size = Vector2(793, 83)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "The game can be a bit slow, specially at the beggining. So, if you are just trying the game and you dont wanna be here too long, I highly advice using the cheats to make the game faster. I recomend \"Compass Always On\" and \"Skipping Rounds\", and if it is still too hard, you can throw in some others"
+horizontal_alignment = 3
+autowrap_mode = 3
+
+[node name="Theme" type="VBoxContainer" parent="VScrollBar/VBoxContainer" unique_id=1903408293]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="VScrollBar/VBoxContainer/Theme" unique_id=1629569034]
+custom_minimum_size = Vector2(793, 83)
+layout_mode = 2
+theme_override_font_sizes/font_size = 100
+text = "About the theme"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="VScrollBar/VBoxContainer/Theme" unique_id=1566857163]
+custom_minimum_size = Vector2(793, 83)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "\"Spin to win\". What I intended is, instead of making spinnin the win condition, I made it a core mechanic. Basicly you can only move and spin arround. Also, I tried making spinning (as the act of making full turns, not just pivoting) a viable, sometimes necesary, strategy. Specially when trying to be aware of your surroundings, or to make full use of some of the upgrades.
+I dont really like the aplications where spinning is just something you are doing, not something you have to do, or where spinning is an animation and not a mechanic. I belive freedom is a key aspect of videogames. If I want to make the player do somethig, I should also give the player the posibility of not doing that.
+This can make the theme of the Jam in the game feel a bit vage depending on the playstyle you choose, but that is a risk I am willing to make."
+horizontal_alignment = 3
+autowrap_mode = 3
+
+[node name="Point" type="VBoxContainer" parent="VScrollBar/VBoxContainer" unique_id=1636628004]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="VScrollBar/VBoxContainer/Point" unique_id=333271882]
+custom_minimum_size = Vector2(793, 83)
+layout_mode = 2
+theme_override_font_sizes/font_size = 100
+text = "Objetive of the game"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="VScrollBar/VBoxContainer/Point" unique_id=1082692356]
+custom_minimum_size = Vector2(793, 83)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "There isn't any objetive per se. You can try to do anything you want and call that your objetive. However, the game is designed to try to get to the highest floor or the furthest new game +. "
+horizontal_alignment = 3
+autowrap_mode = 3
+
+[node name="Mechanics" type="VBoxContainer" parent="VScrollBar/VBoxContainer" unique_id=705786461]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="VScrollBar/VBoxContainer/Mechanics" unique_id=264444763]
+custom_minimum_size = Vector2(793, 83)
+layout_mode = 2
+theme_override_font_sizes/font_size = 100
+text = "\"Hidden\" mechaincs"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="VScrollBar/VBoxContainer/Mechanics" unique_id=343726864]
+custom_minimum_size = Vector2(793, 83)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Idk just some nuances that never get fully explained. Mostly because there is no need to, but if you wanna be a nerd, go ahead.
+
+-\"You feel the urge to hurry up\":
+This message comes up after 60 seconds on a level. 45 on level 4 specificly. In level 1 doesnt appear. From that point on, every 5 seconds, the new ghosts that spawn are 10% faster. This is to keep you from stalling and getting points without advancing. Specially in round 4. If you dont like this, you can deactivate it with the cheat \"No Time Pressure\"
+
+-Reroll prices: 
+IKD here is the formula
+cost = 20 * (floor - 1) * 2 ^ times rerolled
+the \"times rerolled\" only acounts for that time, so it will reset for the next floor
+
+-Extra flashlights: This include radar lights and linger lights. You can only have 15 at a time. Also, their power is half your flashlight power.
+
+-Power: You start with 0.4 + 0.2 * new game plus amount of power. The power's unit of measurement is hp / second (in game is is %, so 130% power would be 1.3). If you shine with different lights, the one with the highest power is the only one that will do damage (Unless you use stack).  Altho you can only get double the max power of base power, you can still go further temporally with power spin or protection neckless.
+
+-Scale enemies: Some enemies' stats scale with the floors. The rainbow ghost stats are as such:
+hp = 1 + floor / 3.0
+speed = floor * 2 (your starting speed is 30, so it is not that much)
+circular_speed = floor / 4.0 * [-1,1].pick_random() (positive means counterclockwise and ngative means clockwise)
+The king's are:
+hp = 75 + (floor - 10) * 5
+speed = 15 + (floor - 10)
+Also, the health and speed of every ghost, calculated later:
+hp = hp * (1 + new game plus)
+speed = speed * (1 + new game plus * 0.5)
+
+-The statue moves 3 times faster through walls. This is so that it is usually in the way and not in the wall. It also has a huge light detection colition, so it stops moving way before you can see it.
+
+-If you manage to get 0 hearts, you will have a 1/500 chance of dying every physics frame (60 fps)
+
+-Kills to heals calculates like this: 1/250 of spawning a blue heart. If it failis, 1/50 of spawning a red heart. Now repeat these probabilities for each upgrade of this kind you have, or untill a heart is spawned.
+
+-Blood to Upgrades, if you have more than 1 red heart and more than 1 empty heart, it will take from you one of each. This is a bit mean, since you cant just get rid of the empty hearts to keep the good ones. I think one of each is fair.
+
+-Extra yellow upgrades are added to the blue's pool (so they are the same rarity) once you defeat the king or enter new game +. The \"fuse lights\" only will grant 0.25 of your power for each light (Each one has 0.5 of your power, so you only loose half of their power). The time attack will grant up to 200 points per upgrade, going down linearly and ending in 0 points after 60 seconds. The vengeance doesnt explode the king, that would be too much.
+There is a rainbow one, stack, added to the purple's pool. It just makes more lights do damage at the same time. If you have one upgrade, then 2 lights at once, always the strongest ones (hitting the enemy of course). If you have 2 upgrades, then 3 lights. This sounds like a worse version of \"fuse lights\", since you have to line them up, but there is no damage cap, only power cap, so you can indeed do lots of damage. The shader doesnt stack tho. That would have been cool but no time left :(
+
+-\"Screams echoes from far below\":
+This means a curse trapdoor has spawned. The compass wont tell you where it is, though. The trapdoor has a 1/10 chance to spawn every non boss floor, excluding floor 1. If you already have a curse, the trapdoor will not spawn, so you can only have 1 curse per run. Said curses are:
+-Wrath: Max power x2 and the power is set automaticly to the maximun. However, you only get 1 red heart. You wont be able to find more hearts in the upgrades, but you can still get blue hearts from kills to heals.
+-Greed: Your health is cut in half, truncated. (If you have 1 red heart or less, it is set to 0 and you get +1 blue heart). You gain double points.
+-Lust: Your health is doubled, but you loose 25% of speed and power. Probably the worst one, but hey, who said a curse is ment to be good?
+-Sloth: Your red hearts are turned blue, and you gain +8 radar lights. You cannot gain more red hearts. Specially good when combined with fuse lights.
+If i didnt add more and forgot to write them, those are all. Also, they persist even in new game +, altho a bit different.  With wrath, you start with double the power you would have otherwise, but 30% arc and 50% aura radius. Greed just starts you wiht 3 health. Lust is the same without the power decrease. With sloth, you get 5 radar lights to start instead of 8.
+
+"
+autowrap_mode = 3
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

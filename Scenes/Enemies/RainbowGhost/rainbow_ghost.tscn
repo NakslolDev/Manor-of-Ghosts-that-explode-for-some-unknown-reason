@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://c865m5anir1ev"]
+
+[ext_resource type="Script" uid="uid://f4jxvjq4lin8" path="res://Scenes/Enemies/RainbowGhost/RainbowAI.gd" id="1_3ue1b"]
+[ext_resource type="PackedScene" uid="uid://cgg1u2mlhmmns" path="res://Scenes/Enemies/Explotion/explotion.tscn" id="2_jlwy7"]
+[ext_resource type="PackedScene" uid="uid://0kbiife4agln" path="res://Scenes/Hearts/Red/red.tscn" id="3_b22oh"]
+[ext_resource type="PackedScene" uid="uid://dqxdfvwgiigk4" path="res://Scenes/Hearts/Blue/blue.tscn" id="4_ase62"]
+[ext_resource type="Texture2D" uid="uid://b2vxfw0ic8coh" path="res://Textures/Textures.png" id="5_bola4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ue1b"]
+atlas = ExtResource("5_bola4")
+region = Rect2(16, 48, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_acshk"]
+atlas = ExtResource("5_bola4")
+region = Rect2(56, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lcrp4"]
+atlas = ExtResource("5_bola4")
+region = Rect2(64, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x03mc"]
+atlas = ExtResource("5_bola4")
+region = Rect2(72, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n4ise"]
+atlas = ExtResource("5_bola4")
+region = Rect2(80, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8481"]
+atlas = ExtResource("5_bola4")
+region = Rect2(56, 48, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pnm41"]
+atlas = ExtResource("5_bola4")
+region = Rect2(64, 48, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uawek"]
+atlas = ExtResource("5_bola4")
+region = Rect2(72, 48, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ue1b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_acshk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lcrp4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x03mc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n4ise")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g8481")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pnm41")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uawek")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(6, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(9, 9)
+
+[node name="RainbowGhost" type="CharacterBody2D" unique_id=689039390 node_paths=PackedStringArray("area", "sprite")]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_3ue1b")
+area = NodePath("Area")
+sprite = NodePath("AnimatedSprite2D")
+explotion = ExtResource("2_jlwy7")
+red_heart = ExtResource("3_b22oh")
+blue_heart = ExtResource("4_ase62")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=781147785]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+frame_progress = 0.038138334
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1186612452]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Area" type="Area2D" parent="." unique_id=461271262]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area" unique_id=670660462]
+shape = SubResource("RectangleShape2D_yf5fn")

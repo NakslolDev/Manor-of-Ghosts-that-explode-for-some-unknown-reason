@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://0kbiife4agln"]
+
+[ext_resource type="Script" uid="uid://blaa6m4d0h87r" path="res://Scenes/Hearts/Red/red_heart.gd" id="1_4yxok"]
+[ext_resource type="Texture2D" uid="uid://b2vxfw0ic8coh" path="res://Textures/Textures.png" id="2_y3pxn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
+size = Vector2(6, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(8, 7)
+
+[node name="Red" type="CharacterBody2D" unique_id=1593139322]
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("1_4yxok")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1283243758]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_57qmd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2010127797]
+texture = ExtResource("2_y3pxn")
+region_enabled = true
+region_rect = Rect2(232, 0, 8, 8)
+
+[node name="Flashlight" type="Area2D" parent="." unique_id=372961718]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Flashlight" unique_id=1857392646]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[connection signal="area_entered" from="Flashlight" to="." method="_on_flashlight_area_entered"]
+[connection signal="area_exited" from="Flashlight" to="." method="_on_flashlight_area_exited"]

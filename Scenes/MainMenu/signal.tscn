@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cvkl5o30f8yuh"]
+
+[ext_resource type="Texture2D" uid="uid://b2vxfw0ic8coh" path="res://Textures/Textures.png" id="1_27p6t"]
+
+[node name="Signal" type="Node2D" unique_id=1112786539]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1180031297]
+z_index = 1
+rotation = 3.1415927
+texture = ExtResource("1_27p6t")
+region_enabled = true
+region_rect = Rect2(32, 0, 8, 8)

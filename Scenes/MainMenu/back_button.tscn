@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://2wv382vinevv"]
+
+[ext_resource type="Script" uid="uid://kyjgl8h1qp6v" path="res://Scenes/MainMenu/back_button.gd" id="1_8ue4l"]
+[ext_resource type="Texture2D" uid="uid://b2vxfw0ic8coh" path="res://Textures/Textures.png" id="2_j6716"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(128, 112)
+
+[node name="BackButton" type="Node2D" unique_id=1366739361 node_paths=PackedStringArray("textures")]
+script = ExtResource("1_8ue4l")
+textures = NodePath("Textures")
+
+[node name="Textures" type="Sprite2D" parent="." unique_id=870012434]
+rotation = -1.5707964
+scale = Vector2(15, 15)
+texture = ExtResource("2_j6716")
+region_enabled = true
+region_rect = Rect2(32, 0, 8, 8)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1589457579]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1924214130]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

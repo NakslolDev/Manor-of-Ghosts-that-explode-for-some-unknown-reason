@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cxfi3ot6y3m6x"]
+
+[ext_resource type="Texture2D" uid="uid://b2vxfw0ic8coh" path="res://Textures/Textures.png" id="1_2o8dg"]
+[ext_resource type="Script" uid="uid://cta8kbchpyw55" path="res://Scenes/Enemies/King/bullet.gd" id="1_fn065"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fn065"]
+atlas = ExtResource("1_2o8dg")
+region = Rect2(32, 16, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xtjau"]
+atlas = ExtResource("1_2o8dg")
+region = Rect2(32, 24, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3plrp"]
+atlas = ExtResource("1_2o8dg")
+region = Rect2(32, 32, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5jy5c"]
+atlas = ExtResource("1_2o8dg")
+region = Rect2(32, 40, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fn065")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xtjau")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3plrp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5jy5c")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(2, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fn065"]
+size = Vector2(2, 2)
+
+[node name="Bullet" type="StaticBody2D" unique_id=1554373127 node_paths=PackedStringArray("animated_sprite_2d", "lifespam")]
+collision_layer = 32
+collision_mask = 32
+script = ExtResource("1_fn065")
+animated_sprite_2d = NodePath("AnimatedSprite2D")
+lifespam = NodePath("Lifespam")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=287103402]
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+frame_progress = 0.093944855
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1329435772]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1525611103]
+collision_layer = 32
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=825129703]
+shape = SubResource("RectangleShape2D_fn065")
+
+[node name="Lifespam" type="Timer" parent="." unique_id=1143684019]
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="timeout" from="Lifespam" to="." method="_on_lifespam_timeout"]

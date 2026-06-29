@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bdibra6y70xcm"]
+
+[ext_resource type="Script" uid="uid://dhpg14tkqufjq" path="res://Scenes/Enemies/Statue/statue.gd" id="1_uufhf"]
+[ext_resource type="Texture2D" uid="uid://b2vxfw0ic8coh" path="res://Textures/Textures.png" id="2_deu0i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_533p6"]
+atlas = ExtResource("2_deu0i")
+region = Rect2(16, 32, 8, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_533p6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(4, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(28, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uufhf"]
+size = Vector2(2, 4)
+
+[node name="Statue" type="CharacterBody2D" unique_id=689039390 node_paths=PackedStringArray("area", "sprite", "walls")]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_uufhf")
+area = NodePath("Area")
+sprite = NodePath("AnimatedSprite2D")
+walls = NodePath("Walls")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=781147785]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1186612452]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Area" type="Area2D" parent="." unique_id=461271262]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area" unique_id=670660462]
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="Walls" type="Area2D" parent="." unique_id=2087689409]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls" unique_id=1512633018]
+shape = SubResource("RectangleShape2D_uufhf")

@@ -1,0 +1,407 @@
+[gd_scene format=4 uid="uid://dtbcyj0j67x08"]
+
+[ext_resource type="Script" uid="uid://mmurry6et6h7" path="res://Scenes/GameOver/game_over.gd" id="1_78750"]
+[ext_resource type="Texture2D" uid="uid://b2vxfw0ic8coh" path="res://Textures/Textures.png" id="2_78750"]
+[ext_resource type="TileSet" uid="uid://efg1i70munev" path="res://Textures/tile_set.tres" id="3_apf3g"]
+[ext_resource type="FontFile" uid="uid://jdakepf7xlh4" path="res://I-pixel-u.ttf" id="4_apf3g"]
+[ext_resource type="Script" uid="uid://b1m46mef0vjnx" path="res://Scenes/GameOver/cheats.gd" id="5_als7q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdts5"]
+atlas = ExtResource("2_78750")
+region = Rect2(168, 32, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owf3c"]
+atlas = ExtResource("2_78750")
+region = Rect2(168, 32, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d5p7f"]
+atlas = ExtResource("2_78750")
+region = Rect2(176, 32, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7b7xe"]
+atlas = ExtResource("2_78750")
+region = Rect2(184, 32, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hv0cw"]
+atlas = ExtResource("2_78750")
+region = Rect2(160, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4ynl"]
+atlas = ExtResource("2_78750")
+region = Rect2(176, 32, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qixd8"]
+atlas = ExtResource("2_78750")
+region = Rect2(184, 32, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uim11"]
+atlas = ExtResource("2_78750")
+region = Rect2(160, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yafy1"]
+atlas = ExtResource("2_78750")
+region = Rect2(168, 40, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdts5")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5p7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5p7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5p7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5p7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5p7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5p7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7b7xe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7b7xe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7b7xe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7b7xe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7b7xe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7b7xe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5p7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}],
+"loop": 1,
+"name": &"3",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5p7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7b7xe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hv0cw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hv0cw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hv0cw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hv0cw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hv0cw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hv0cw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7b7xe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5p7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}],
+"loop": 1,
+"name": &"4",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4ynl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qixd8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uim11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yafy1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yafy1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yafy1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yafy1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yafy1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yafy1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uim11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qixd8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4ynl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owf3c")
+}],
+"loop": 1,
+"name": &"5",
+"speed": 20.0
+}]
+
+[node name="GameOver" type="Node2D" unique_id=1858339900 node_paths=PackedStringArray("left", "right", "points", "kills", "level", "game_plus", "flashlight_power", "crown")]
+z_index = 3
+script = ExtResource("1_78750")
+left = NodePath("Left")
+right = NodePath("Right")
+points = NodePath("Left/Points")
+kills = NodePath("Left/Kills")
+level = NodePath("Right/Level")
+game_plus = NodePath("Right/GamePlus")
+flashlight_power = NodePath("Right/FlashlightPower")
+crown = NodePath("Left/Crown")
+
+[node name="Left" type="Node2D" parent="." unique_id=58936520]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Left" unique_id=759769595]
+tile_map_data = PackedByteArray("AAD+/wYAAAAIAAEAAAD//wYAAAAIAAEAAAD+/wUAAAAJAAEAAAD//wUAAAAJAAEAAAD+/wQAAAAJAAEAAAD//wQAAAAJAAEAAAD+/wMAAAAIAAEAAAD//wMAAAAJAAAAAAD+/wIAAAAIAAAAAAD//wIAAAAIAAEAAAD+/wEAAAAJAAAAAAD//wEAAAAJAAEAAAD+/wAAAAAJAAAAAAD//wAAAAAJAAAAAAD+////AAAIAAAAAAD/////AAAJAAAAAAD+//7/AAAJAAEAAAD///7/AAAIAAEAAAD+//3/AAAJAAEAAAD///3/AAAJAAAAAAD+//z/AAAIAAAAAAD///z/AAAIAAAAAAD+//v/AAAIAAAAAAD///v/AAAIAAEAAAD+//r/AAAIAAEAAAD///r/AAAJAAEAAAD+//n/AAAJAAAAAAD///n/AAAJAAEAAAD0//n/AAAJAAEAAAD0//r/AAAIAAEAAAD0//v/AAAIAAEAAAD0//z/AAAIAAEAAAD0//3/AAAIAAAAAAD0//7/AAAJAAAAAAD0////AAAJAAAAAAD0/wAAAAAIAAEAAAD0/wEAAAAIAAAAAAD0/wIAAAAIAAEAAAD0/wMAAAAJAAAAAAD0/wQAAAAJAAEAAAD0/wUAAAAIAAEAAAD0/wYAAAAJAAAAAAD1//n/AAAIAAEAAAD1//r/AAAJAAEAAAD1//v/AAAJAAEAAAD1//z/AAAJAAEAAAD1//3/AAAJAAEAAAD1//7/AAAIAAAAAAD1////AAAJAAAAAAD1/wAAAAAJAAEAAAD1/wEAAAAIAAEAAAD1/wIAAAAIAAAAAAD1/wMAAAAIAAAAAAD1/wQAAAAJAAEAAAD1/wUAAAAIAAEAAAD1/wYAAAAJAAEAAAD2//n/AAAIAAEAAAD2//r/AAAJAAEAAAD2//v/AAAJAAEAAAD2//z/AAAJAAAAAAD2//3/AAAIAAAAAAD2//7/AAAIAAEAAAD2////AAAIAAEAAAD2/wAAAAAJAAAAAAD2/wEAAAAIAAEAAAD2/wIAAAAIAAEAAAD2/wMAAAAIAAAAAAD2/wQAAAAIAAAAAAD2/wUAAAAJAAEAAAD2/wYAAAAIAAEAAAD3//n/AAAIAAEAAAD3//r/AAAIAAAAAAD3//v/AAAJAAEAAAD3//z/AAAJAAEAAAD3//3/AAAIAAAAAAD3//7/AAAIAAEAAAD3////AAAIAAAAAAD3/wAAAAAJAAEAAAD3/wEAAAAJAAAAAAD3/wIAAAAIAAEAAAD3/wMAAAAJAAAAAAD3/wQAAAAIAAEAAAD3/wUAAAAIAAAAAAD3/wYAAAAIAAEAAAD4//n/AAAIAAAAAAD4//r/AAAJAAAAAAD4//v/AAAJAAEAAAD4//z/AAAIAAAAAAD4//3/AAAJAAAAAAD4//7/AAAJAAAAAAD4////AAAJAAEAAAD4/wAAAAAJAAEAAAD4/wEAAAAJAAEAAAD4/wIAAAAJAAAAAAD4/wMAAAAJAAEAAAD4/wQAAAAJAAAAAAD4/wUAAAAJAAEAAAD4/wYAAAAJAAAAAAD5//n/AAAIAAAAAAD5//r/AAAIAAAAAAD5//v/AAAIAAAAAAD5//z/AAAJAAEAAAD5//3/AAAIAAEAAAD5//7/AAAIAAEAAAD5////AAAIAAAAAAD5/wAAAAAJAAAAAAD5/wEAAAAIAAAAAAD5/wIAAAAJAAAAAAD5/wMAAAAIAAAAAAD5/wQAAAAJAAEAAAD5/wUAAAAIAAEAAAD5/wYAAAAJAAEAAAD6//n/AAAIAAAAAAD6//r/AAAIAAEAAAD6//v/AAAIAAAAAAD6//z/AAAJAAAAAAD6//3/AAAJAAAAAAD6//7/AAAJAAEAAAD6////AAAJAAEAAAD6/wAAAAAIAAAAAAD6/wEAAAAIAAAAAAD6/wIAAAAJAAEAAAD6/wMAAAAJAAAAAAD6/wQAAAAIAAAAAAD6/wUAAAAJAAAAAAD6/wYAAAAJAAAAAAD7//n/AAAJAAEAAAD7//r/AAAJAAEAAAD7//v/AAAJAAAAAAD7//z/AAAIAAEAAAD7//3/AAAIAAEAAAD7//7/AAAJAAEAAAD7////AAAJAAEAAAD7/wAAAAAJAAAAAAD7/wEAAAAJAAEAAAD7/wIAAAAJAAEAAAD7/wMAAAAIAAAAAAD7/wQAAAAIAAEAAAD7/wUAAAAIAAAAAAD7/wYAAAAJAAAAAAD8//n/AAAIAAAAAAD8//r/AAAJAAAAAAD8//v/AAAJAAEAAAD8//z/AAAIAAEAAAD8//3/AAAIAAAAAAD8//7/AAAJAAAAAAD8////AAAJAAAAAAD8/wAAAAAJAAEAAAD8/wEAAAAJAAEAAAD8/wIAAAAIAAAAAAD8/wMAAAAJAAEAAAD8/wQAAAAJAAAAAAD8/wUAAAAIAAEAAAD8/wYAAAAJAAAAAAD9//n/AAAIAAEAAAD9//r/AAAJAAAAAAD9//v/AAAIAAAAAAD9//z/AAAJAAEAAAD9//3/AAAJAAEAAAD9//7/AAAIAAEAAAD9////AAAIAAAAAAD9/wAAAAAIAAEAAAD9/wEAAAAJAAAAAAD9/wIAAAAIAAAAAAD9/wMAAAAJAAEAAAD9/wQAAAAIAAAAAAD9/wUAAAAIAAEAAAD9/wYAAAAIAAEAAAA=")
+tile_set = ExtResource("3_apf3g")
+collision_enabled = false
+
+[node name="Game" type="Sprite2D" parent="Left" unique_id=109016752]
+position = Vector2(-32, -32)
+scale = Vector2(0.9999999, 0.99999994)
+texture = ExtResource("2_78750")
+region_enabled = true
+region_rect = Rect2(160, 0, 48, 16)
+
+[node name="Points" type="Label" parent="Left" unique_id=923153622]
+offset_left = -88.0
+offset_top = -8.0
+offset_right = -8.0
+offset_bottom = 2.0
+theme_override_fonts/font = ExtResource("4_apf3g")
+theme_override_font_sizes/font_size = 8
+text = "Total points: 1950"
+
+[node name="Kills" type="Label" parent="Left" unique_id=811987066]
+offset_left = -88.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 18.0
+theme_override_fonts/font = ExtResource("4_apf3g")
+theme_override_font_sizes/font_size = 8
+text = "Total Kills: 1950"
+
+[node name="Crown" type="Sprite2D" parent="Left" unique_id=1973913509]
+position = Vector2(-17, 35)
+scale = Vector2(2, 2)
+texture = ExtResource("2_78750")
+region_enabled = true
+region_rect = Rect2(5, 80, 9, 3)
+
+[node name="Pedestal" type="Sprite2D" parent="Left/Crown" unique_id=812216842]
+position = Vector2(0, 5.5)
+texture = ExtResource("2_78750")
+region_enabled = true
+region_rect = Rect2(160, 48, 8, 8)
+
+[node name="Cheats" type="Node2D" parent="Left" unique_id=1377064056 node_paths=PackedStringArray("compass", "extra_lifes", "time", "reroll", "skip", "heal")]
+script = ExtResource("5_als7q")
+compass = NodePath("Compass")
+extra_lifes = NodePath("ExtraLifes")
+time = NodePath("Time")
+reroll = NodePath("Reroll")
+skip = NodePath("Skip")
+heal = NodePath("Heal")
+
+[node name="Compass" type="Sprite2D" parent="Left/Cheats" unique_id=1383211701]
+position = Vector2(-89, 50)
+texture = ExtResource("2_78750")
+region_enabled = true
+region_rect = Rect2(160, 32, 8, 8)
+
+[node name="ExtraLifes" type="AnimatedSprite2D" parent="Left/Cheats" unique_id=713184264]
+position = Vector2(-80, 49)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"5"
+frame_progress = 0.44941726
+
+[node name="Time" type="Sprite2D" parent="Left/Cheats" unique_id=539383826]
+position = Vector2(-73, 50)
+texture = ExtResource("2_78750")
+region_enabled = true
+region_rect = Rect2(176, 40, 8, 8)
+
+[node name="Reroll" type="Sprite2D" parent="Left/Cheats" unique_id=557793617]
+position = Vector2(-64, 50)
+texture = ExtResource("2_78750")
+region_enabled = true
+region_rect = Rect2(184, 40, 8, 8)
+
+[node name="Skip" type="Sprite2D" parent="Left/Cheats" unique_id=444386552]
+position = Vector2(-56, 50)
+texture = ExtResource("2_78750")
+region_enabled = true
+region_rect = Rect2(168, 48, 8, 8)
+
+[node name="Heal" type="Sprite2D" parent="Left/Cheats" unique_id=593054092]
+position = Vector2(-48, 50)
+texture = ExtResource("2_78750")
+region_enabled = true
+region_rect = Rect2(176, 48, 8, 8)
+
+[node name="Right" type="Node2D" parent="." unique_id=2143325281]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Right" unique_id=84986533]
+tile_map_data = PackedByteArray("AAALAPn/AAAGAAEAABAKAPn/AAAGAAEAABAJAPn/AAAGAAEAABAIAPn/AAAGAAEAABAHAPn/AAAGAAEAABAGAPn/AAAGAAEAABAFAPn/AAAGAAEAABAEAPn/AAAGAAEAABADAPn/AAAGAAEAABACAPn/AAAGAAEAABABAPn/AAAGAAEAABAAAPn/AAAHAAEAABALAPr/AAAGAAEAABAKAPr/AAAGAAEAABAJAPr/AAAGAAEAABAIAPr/AAAGAAEAABAHAPr/AAAGAAEAABAGAPr/AAAGAAEAABAFAPr/AAAGAAEAABAEAPr/AAAGAAEAABADAPr/AAAGAAEAABACAPr/AAAGAAEAABABAPr/AAAGAAEAABAAAPr/AAAHAAEAABALAPv/AAAGAAEAABAKAPv/AAAGAAEAABAJAPv/AAAGAAEAABAIAPv/AAAGAAEAABAHAPv/AAAGAAEAABAGAPv/AAAGAAEAABAFAPv/AAAGAAEAABAEAPv/AAAGAAEAABADAPv/AAAGAAEAABACAPv/AAAGAAEAABABAPv/AAAGAAEAABAAAPv/AAAHAAEAABALAPz/AAAGAAEAABAKAPz/AAAGAAEAABAJAPz/AAAGAAEAABAIAPz/AAAGAAEAABAHAPz/AAAGAAEAABAGAPz/AAAGAAEAABAFAPz/AAAGAAEAABAEAPz/AAAGAAEAABADAPz/AAAGAAEAABACAPz/AAAGAAEAABABAPz/AAAGAAEAABAAAPz/AAAHAAEAABALAP3/AAAGAAEAABAKAP3/AAAGAAEAABAJAP3/AAAGAAEAABAIAP3/AAAGAAEAABAHAP3/AAAGAAEAABAGAP3/AAAGAAEAABAFAP3/AAAGAAEAABAEAP3/AAAGAAEAABADAP3/AAAGAAEAABACAP3/AAAGAAEAABABAP3/AAAGAAEAABAAAP3/AAAHAAEAABALAP7/AAAGAAEAABAKAP7/AAAGAAEAABAJAP7/AAAGAAEAABAIAP7/AAAGAAEAABAHAP7/AAAGAAEAABAGAP7/AAAGAAEAABAFAP7/AAAGAAEAABAEAP7/AAAGAAEAABADAP7/AAAGAAEAABACAP7/AAAGAAEAABABAP7/AAAGAAEAABAAAP7/AAAHAAEAABALAP//AAAGAAEAABAKAP//AAAGAAEAABAJAP//AAAGAAEAABAIAP//AAAGAAEAABAHAP//AAAGAAEAABAGAP//AAAGAAEAABAFAP//AAAGAAEAABAEAP//AAAGAAEAABADAP//AAAGAAEAABACAP//AAAGAAEAABABAP//AAAGAAEAABAAAP//AAAHAAEAABALAAAAAAAGAAEAABAKAAAAAAAGAAEAABAJAAAAAAAGAAEAABAIAAAAAAAGAAEAABAHAAAAAAAGAAEAABAGAAAAAAAGAAEAABAFAAAAAAAGAAEAABAEAAAAAAAGAAEAABADAAAAAAAGAAEAABACAAAAAAAGAAEAABABAAAAAAAGAAEAABAAAAAAAAAHAAEAABALAAEAAAAGAAEAABAKAAEAAAAGAAEAABAJAAEAAAAGAAEAABAIAAEAAAAGAAEAABAHAAEAAAAGAAEAABAGAAEAAAAGAAEAABAFAAEAAAAGAAEAABAEAAEAAAAGAAEAABADAAEAAAAGAAEAABACAAEAAAAGAAEAABABAAEAAAAGAAEAABAAAAEAAAAHAAEAABALAAIAAAAGAAEAABAKAAIAAAAGAAEAABAJAAIAAAAGAAEAABAIAAIAAAAGAAEAABAHAAIAAAAGAAEAABAGAAIAAAAGAAEAABAFAAIAAAAGAAEAABAEAAIAAAAGAAEAABADAAIAAAAGAAEAABACAAIAAAAGAAEAABABAAIAAAAGAAEAABAAAAIAAAAHAAEAABALAAMAAAAGAAEAABAKAAMAAAAGAAEAABAJAAMAAAAGAAEAABAIAAMAAAAGAAEAABAHAAMAAAAGAAEAABAGAAMAAAAGAAEAABAFAAMAAAAGAAEAABAEAAMAAAAGAAEAABADAAMAAAAGAAEAABACAAMAAAAGAAEAABABAAMAAAAGAAEAABAAAAMAAAAHAAEAABALAAQAAAAGAAEAABAKAAQAAAAGAAEAABAJAAQAAAAGAAEAABAIAAQAAAAGAAEAABAHAAQAAAAGAAEAABAGAAQAAAAGAAEAABAFAAQAAAAGAAEAABAEAAQAAAAGAAEAABADAAQAAAAGAAEAABACAAQAAAAGAAEAABABAAQAAAAGAAEAABAAAAQAAAAHAAEAABALAAUAAAAGAAEAABAKAAUAAAAGAAEAABAJAAUAAAAGAAEAABAIAAUAAAAGAAEAABAHAAUAAAAGAAEAABAGAAUAAAAGAAEAABAFAAUAAAAGAAEAABAEAAUAAAAGAAEAABADAAUAAAAGAAEAABACAAUAAAAGAAEAABABAAUAAAAGAAEAABAAAAUAAAAHAAEAABALAAYAAAAGAAEAABAKAAYAAAAGAAEAABAJAAYAAAAGAAEAABAIAAYAAAAGAAEAABAHAAYAAAAGAAEAABAGAAYAAAAGAAEAABAFAAYAAAAGAAEAABAEAAYAAAAGAAEAABADAAYAAAAGAAEAABACAAYAAAAGAAEAABABAAYAAAAGAAEAABAAAAYAAAAHAAEAABA=")
+tile_set = ExtResource("3_apf3g")
+collision_enabled = false
+
+[node name="Over" type="Sprite2D" parent="Right" unique_id=503052498]
+position = Vector2(32, -32)
+scale = Vector2(0.9999999, 0.99999994)
+texture = ExtResource("2_78750")
+region_enabled = true
+region_rect = Rect2(160, 16, 48, 16)
+
+[node name="Level" type="Label" parent="Right" unique_id=778215921]
+offset_left = 16.0
+offset_top = -8.0
+offset_right = 89.0
+offset_bottom = 2.0
+theme_override_fonts/font = ExtResource("4_apf3g")
+theme_override_font_sizes/font_size = 8
+text = "Floor Reached: 17"
+horizontal_alignment = 2
+
+[node name="GamePlus" type="Label" parent="Right" unique_id=745975925]
+custom_minimum_size = Vector2(73, 0)
+custom_maximum_size = Vector2(73, -1)
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 89.0
+offset_bottom = 18.0
+theme_override_fonts/font = ExtResource("4_apf3g")
+theme_override_font_sizes/font_size = 8
+text = "Game +++"
+horizontal_alignment = 2
+autowrap_mode = 1
+
+[node name="FlashlightPower" type="Label" parent="Right" unique_id=1840867640]
+custom_minimum_size = Vector2(73, 0)
+custom_maximum_size = Vector2(73, -1)
+offset_left = 16.0
+offset_top = 24.0
+offset_right = 89.0
+offset_bottom = 34.0
+theme_override_fonts/font = ExtResource("4_apf3g")
+theme_override_font_sizes/font_size = 8
+text = "Flashlight power
+capacity: 355%"
+horizontal_alignment = 2
+autowrap_mode = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1424501474]
+zoom = Vector2(10, 10)

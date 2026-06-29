@@ -1,0 +1,439 @@
+[gd_scene format=4 uid="uid://8lfnyul6uvb2"]
+
+[ext_resource type="Script" uid="uid://du84amuhrdmk8" path="res://Scenes/MainMenu/how_2_play.gd" id="1_on3cn"]
+[ext_resource type="PackedScene" uid="uid://m0fuidkiqrkl" path="res://Scenes/Enemies/BasicGhost/basic_ghost.tscn" id="2_j8dr7"]
+[ext_resource type="TileSet" uid="uid://efg1i70munev" path="res://Textures/tile_set.tres" id="2_wxljx"]
+[ext_resource type="PackedScene" uid="uid://leeg7xbbm814" path="res://Scenes/Player/player.tscn" id="3_ore2n"]
+[ext_resource type="PackedScene" uid="uid://c15v0qv3v3t62" path="res://Scenes/Enemies/NinjaGhost/ninja_ghost.tscn" id="3_x6h7h"]
+[ext_resource type="Script" uid="uid://0f06yshcs2lq" path="res://Scenes/MainGame/flashlights.gd" id="4_j8dr7"]
+[ext_resource type="PackedScene" uid="uid://cvkl5o30f8yuh" path="res://Scenes/MainMenu/signal.tscn" id="4_pnwbf"]
+[ext_resource type="PackedScene" uid="uid://dqt0p8kbtfrqs" path="res://Scenes/FlashlightHitbox/flashligt_hitbox.tscn" id="5_d35yg"]
+[ext_resource type="Shader" uid="uid://doh37r0lcyaqy" path="res://Shaders/Flashlight.gdshader" id="6_pnwbf"]
+[ext_resource type="Texture2D" uid="uid://dduojj17jopdp" path="res://Textures/Black.png" id="7_x6h7h"]
+[ext_resource type="Script" uid="uid://dvocm3yb2sf4k" path="res://Scenes/MainGame/oscuridad.gd" id="8_rh8nd"]
+[ext_resource type="PackedScene" uid="uid://2wv382vinevv" path="res://Scenes/MainMenu/back_button.tscn" id="9_p1u5v"]
+[ext_resource type="FontFile" uid="uid://jdakepf7xlh4" path="res://I-pixel-u.ttf" id="10_ore2n"]
+[ext_resource type="Texture2D" uid="uid://dg443w7x7swn6" path="res://Textures/Green.png" id="13_x6h7h"]
+[ext_resource type="AudioStream" uid="uid://cvj7k63p0ghmn" path="res://sounds/Kevin MacLeod_ Kool Kats.ogg" id="15_rh8nd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lu62f"]
+shader = ExtResource("6_pnwbf")
+shader_parameter/circle_radius = 0.3
+shader_parameter/circle_fade = 0.5
+shader_parameter/circle_strength = 1.0
+shader_parameter/arc_count = 16
+shader_parameter/arc_radius = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/arc_fade = PackedFloat32Array(0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5)
+shader_parameter/arc_angle = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/arc_direction = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/arc_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="How2Play" type="Node2D" unique_id=229520490 node_paths=PackedStringArray("timer", "player", "flashlights", "ui", "spawns", "texts", "ysort", "points", "green", "audio_stream_player")]
+script = ExtResource("1_on3cn")
+timer = NodePath("Timer")
+player = NodePath("Ysort/Player")
+flashlights = NodePath("Ysort/Player/Flashlights")
+ui = NodePath("Screen/UI")
+spawns = [NodePath("Spawns/0"), NodePath("Spawns/1"), NodePath("Spawns/2"), NodePath("Spawns/3"), NodePath("Spawns/4"), NodePath("Spawns/5"), NodePath("Spawns/6"), NodePath("Spawns/7"), NodePath("Spawns/8"), NodePath("Spawns/9"), NodePath("Spawns/10")]
+ghosts = Array[PackedScene]([ExtResource("2_j8dr7"), ExtResource("3_x6h7h")])
+texts = [NodePath("Screen/Movement"), NodePath("Screen/Flashlight"), NodePath("Screen/Ghost1"), NodePath("Screen/Points1"), NodePath("Screen/Points2"), NodePath("Screen/Power1"), NodePath("Screen/Power2"), NodePath("Screen/Power3"), NodePath("Screen/Trapdoor"), NodePath("Screen/King"), NodePath("Screen/King2"), NodePath("Screen/King3"), NodePath("Screen/NGP1"), NodePath("Screen/NGP2"), NodePath("Screen/NGP3"), NodePath("Screen/NGP4"), NodePath("Screen/All"), NodePath("Screen/All2"), NodePath("Screen/PowerTween"), NodePath("Screen/PowerTween2")]
+signal_icon = ExtResource("4_pnwbf")
+ysort = NodePath("Ysort")
+points = NodePath("Screen/UI/Points")
+green = NodePath("Screen/UI/Green")
+audio_stream_player = NodePath("AudioStreamPlayer")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=992532619]
+zoom = Vector2(10, 10)
+
+[node name="Room" type="TileMapLayer" parent="." unique_id=1976131119]
+tile_map_data = PackedByteArray("AAD1//r/AAAGAAEAAAD1//v/AAAGAAEAAAD1//z/AAAGAAEAAAD1//3/AAAGAAEAAAD1//7/AAAGAAEAAAD1////AAAGAAEAAAD1/wAAAAAGAAEAAAD1/wEAAAAGAAEAAAD1/wIAAAAGAAEAAAD1/wMAAAAGAAEAAAD1/wQAAAAGAAEAAAD1/wUAAAAGAAEAAAD2//r/AAAGAAEAAAD2//v/AAAGAAEAAAD2//z/AAAGAAEAAAD2//3/AAAGAAEAAAD2//7/AAAGAAEAAAD2////AAAGAAEAAAD2/wAAAAAGAAEAAAD2/wEAAAAGAAEAAAD2/wIAAAAGAAEAAAD2/wMAAAAGAAEAAAD2/wQAAAAGAAEAAAD2/wUAAAAGAAEAAAD3//r/AAAGAAEAAAD3//v/AAAGAAEAAAD3//z/AAAGAAEAAAD3//3/AAAGAAEAAAD3//7/AAAGAAEAAAD3////AAAGAAEAAAD3/wAAAAAGAAEAAAD3/wEAAAAGAAEAAAD3/wIAAAAGAAEAAAD3/wMAAAAGAAEAAAD3/wQAAAAGAAEAAAD3/wUAAAAGAAEAAAD4//r/AAAGAAEAAAD4//v/AAAGAAEAAAD4//z/AAAFAAMAAAD4//3/AAAHAAEAAAD4//7/AAAHAAEAAAD4////AAAHAAEAAAD4/wAAAAAHAAEAAAD4/wEAAAAHAAEAAAD4/wIAAAAHAAEAAAD4/wMAAAAFAAQAAAD4/wQAAAAGAAEAAAD4/wUAAAAGAAEAAAD5//r/AAAGAAEAAAD5//v/AAAGAAEAAAD5//z/AAAGAAIAAAD5//3/AAAIAAEAAAD5//7/AAAIAAEAAAD5////AAAIAAAAAAD5/wAAAAAJAAEAAAD5/wEAAAAJAAEAAAD5/wIAAAAIAAAAAAD5/wMAAAAGAAAAAAD5/wQAAAAGAAEAAAD5/wUAAAAGAAEAAAD6//r/AAAGAAEAAAD6//v/AAAGAAEAAAD6//z/AAAGAAIAAAD6//3/AAAIAAEAAAD6//7/AAAJAAEAAAD6////AAAJAAAAAAD6/wAAAAAIAAEAAAD6/wEAAAAJAAAAAAD6/wIAAAAIAAEAAAD6/wMAAAAGAAAAAAD6/wQAAAAGAAEAAAD6/wUAAAAGAAEAAAD7//r/AAAGAAEAAAD7//v/AAAGAAEAAAD7//z/AAAGAAIAAAD7//3/AAAJAAAAAAD7//7/AAAIAAEAAAD7////AAAIAAEAAAD7/wAAAAAIAAEAAAD7/wEAAAAJAAEAAAD7/wIAAAAIAAAAAAD7/wMAAAAGAAAAAAD7/wQAAAAGAAEAAAD7/wUAAAAGAAEAAAD8//r/AAAGAAEAAAD8//v/AAAGAAEAAAD8//z/AAAGAAIAAAD8//3/AAAJAAAAAAD8//7/AAAJAAAAAAD8////AAAJAAEAAAD8/wAAAAAIAAAAAAD8/wEAAAAJAAEAAAD8/wIAAAAIAAAAAAD8/wMAAAAGAAAAAAD8/wQAAAAGAAEAAAD8/wUAAAAGAAEAAAD9//r/AAAGAAEAAAD9//v/AAAGAAEAAAD9//z/AAAGAAIAAAD9//3/AAAIAAAAAAD9//7/AAAJAAAAAAD9////AAAJAAAAAAD9/wAAAAAIAAEAAAD9/wEAAAAIAAEAAAD9/wIAAAAJAAAAAAD9/wMAAAAGAAAAAAD9/wQAAAAGAAEAAAD9/wUAAAAGAAEAAAD+//r/AAAGAAEAAAD+//v/AAAGAAEAAAD+//z/AAAGAAIAAAD+//3/AAAJAAEAAAD+//7/AAAIAAAAAAD+////AAAIAAAAAAD+/wAAAAAIAAAAAAD+/wEAAAAIAAAAAAD+/wIAAAAJAAEAAAD+/wMAAAAGAAAAAAD+/wQAAAAGAAEAAAD+/wUAAAAGAAEAAAD///r/AAAGAAEAAAD///v/AAAGAAEAAAD///z/AAAGAAIAAAD///3/AAAIAAAAAAD///7/AAAIAAAAAAD/////AAAJAAAAAAD//wAAAAAJAAEAAAD//wEAAAAIAAEAAAD//wIAAAAIAAAAAAD//wMAAAAGAAAAAAD//wQAAAAGAAEAAAD//wUAAAAGAAEAAAAAAPr/AAAGAAEAAAAAAPv/AAAGAAEAAAAAAPz/AAAGAAIAAAAAAP3/AAAJAAEAAAAAAP7/AAAJAAAAAAAAAP//AAAJAAAAAAAAAAAAAAAJAAAAAAAAAAEAAAAIAAEAAAAAAAIAAAAIAAAAAAAAAAMAAAAGAAAAAAAAAAQAAAAGAAEAAAAAAAUAAAAGAAEAAAABAPr/AAAGAAEAAAABAPv/AAAGAAEAAAABAPz/AAAGAAIAAAABAP3/AAAIAAAAAAABAP7/AAAIAAAAAAABAP//AAAIAAAAAAABAAAAAAAIAAEAAAABAAEAAAAIAAEAAAABAAIAAAAJAAEAAAABAAMAAAAGAAAAAAABAAQAAAAGAAEAAAABAAUAAAAGAAEAAAACAPr/AAAGAAEAAAACAPv/AAAGAAEAAAACAPz/AAAGAAIAAAACAP3/AAAJAAEAAAACAP7/AAAJAAEAAAACAP//AAAIAAAAAAACAAAAAAAIAAEAAAACAAEAAAAJAAEAAAACAAIAAAAJAAEAAAACAAMAAAAGAAAAAAACAAQAAAAGAAEAAAACAAUAAAAGAAEAAAADAPr/AAAGAAEAAAADAPv/AAAGAAEAAAADAPz/AAAGAAIAAAADAP3/AAAJAAEAAAADAP7/AAAJAAAAAAADAP//AAAIAAEAAAADAAAAAAAJAAEAAAADAAEAAAAIAAEAAAADAAIAAAAIAAEAAAADAAMAAAAGAAAAAAADAAQAAAAGAAEAAAADAAUAAAAGAAEAAAAEAPr/AAAGAAEAAAAEAPv/AAAGAAEAAAAEAPz/AAAGAAIAAAAEAP3/AAAIAAEAAAAEAP7/AAAJAAEAAAAEAP//AAAIAAAAAAAEAAAAAAAJAAEAAAAEAAEAAAAJAAEAAAAEAAIAAAAIAAEAAAAEAAMAAAAGAAAAAAAEAAQAAAAGAAEAAAAEAAUAAAAGAAEAAAAFAPr/AAAGAAEAAAAFAPv/AAAGAAEAAAAFAPz/AAAGAAIAAAAFAP3/AAAJAAEAAAAFAP7/AAAIAAAAAAAFAP//AAAIAAAAAAAFAAAAAAAJAAAAAAAFAAEAAAAIAAAAAAAFAAIAAAAIAAAAAAAFAAMAAAAGAAAAAAAFAAQAAAAGAAEAAAAFAAUAAAAGAAEAAAAGAPr/AAAGAAEAAAAGAPv/AAAGAAEAAAAGAPz/AAAGAAMAAAAGAP3/AAAFAAEAAAAGAP7/AAAFAAEAAAAGAP//AAAFAAEAAAAGAAAAAAAFAAEAAAAGAAEAAAAFAAEAAAAGAAIAAAAFAAEAAAAGAAMAAAAGAAQAAAAGAAQAAAAGAAEAAAAGAAUAAAAGAAEAAAAHAPr/AAAGAAEAAAAHAPv/AAAGAAEAAAAHAPz/AAAGAAEAAAAHAP3/AAAGAAEAAAAHAP7/AAAGAAEAAAAHAP//AAAGAAEAAAAHAAAAAAAGAAEAAAAHAAEAAAAGAAEAAAAHAAIAAAAGAAEAAAAHAAMAAAAGAAEAAAAHAAQAAAAGAAEAAAAHAAUAAAAGAAEAAAAIAPr/AAAGAAEAAAAIAPv/AAAGAAEAAAAIAPz/AAAGAAEAAAAIAP3/AAAGAAEAAAAIAP7/AAAGAAEAAAAIAP//AAAGAAEAAAAIAAAAAAAGAAEAAAAIAAEAAAAGAAEAAAAIAAIAAAAGAAEAAAAIAAMAAAAGAAEAAAAIAAQAAAAGAAEAAAAIAAUAAAAGAAEAAAAJAPr/AAAGAAEAAAAJAPv/AAAGAAEAAAAJAPz/AAAGAAEAAAAJAP3/AAAGAAEAAAAJAP7/AAAGAAEAAAAJAP//AAAGAAEAAAAJAAAAAAAGAAEAAAAJAAEAAAAGAAEAAAAJAAIAAAAGAAEAAAAJAAMAAAAGAAEAAAAJAAQAAAAGAAEAAAAJAAUAAAAGAAEAAAAKAPr/AAAGAAEAAAAKAPv/AAAGAAEAAAAKAPz/AAAGAAEAAAAKAP3/AAAGAAEAAAAKAP7/AAAGAAEAAAAKAP//AAAGAAEAAAAKAAAAAAAGAAEAAAAKAAEAAAAGAAEAAAAKAAIAAAAGAAEAAAAKAAMAAAAGAAEAAAAKAAQAAAAGAAEAAAAKAAUAAAAGAAEAAAD0//n/AAAGAAEAAAD0//7/AAAGAAEAAAD0/wEAAAAGAAEAAAD0/wYAAAAGAAEAAAD0//r/AAAGAAEAAAD0//v/AAAGAAEAAAD0//z/AAAGAAEAAAD0//3/AAAGAAEAAAD0////AAAGAAEAAAD0/wAAAAAGAAEAAAD0/wIAAAAGAAEAAAD0/wMAAAAGAAEAAAD0/wQAAAAGAAEAAAD0/wUAAAAGAAEAAAD1//n/AAAGAAEAAAD2//n/AAAGAAEAAAD3//n/AAAGAAEAAAD4//n/AAAGAAEAAAD5//n/AAAGAAEAAAD6//n/AAAGAAEAAAD7//n/AAAGAAEAAAD8//n/AAAGAAEAAAD9//n/AAAGAAEAAAD+//n/AAAGAAEAAAD///n/AAAGAAEAAAAAAPn/AAAGAAEAAAABAPn/AAAGAAEAAAACAPn/AAAGAAEAAAADAPn/AAAGAAEAAAAEAPn/AAAGAAEAAAAFAPn/AAAGAAEAAAAGAPn/AAAGAAEAAAAHAPn/AAAGAAEAAAAIAPn/AAAGAAEAAAAJAPn/AAAGAAEAAAAKAPn/AAAGAAEAAAALAPn/AAAGAAEAAAALAPr/AAAGAAEAAAALAPv/AAAGAAEAAAALAPz/AAAGAAEAAAALAP3/AAAGAAEAAAALAP7/AAAGAAEAAAALAP//AAAGAAEAAAALAAAAAAAGAAEAAAALAAEAAAAGAAEAAAALAAIAAAAGAAEAAAALAAMAAAAGAAEAAAALAAQAAAAGAAEAAAALAAUAAAAGAAEAAAALAAYAAAAGAAEAAAD1/wYAAAAGAAEAAAD2/wYAAAAGAAEAAAD3/wYAAAAGAAEAAAD4/wYAAAAGAAEAAAD5/wYAAAAGAAEAAAD6/wYAAAAGAAEAAAD7/wYAAAAGAAEAAAD8/wYAAAAGAAEAAAD9/wYAAAAGAAEAAAD+/wYAAAAGAAEAAAD//wYAAAAGAAEAAAAAAAYAAAAGAAEAAAABAAYAAAAGAAEAAAACAAYAAAAGAAEAAAADAAYAAAAGAAEAAAAEAAYAAAAGAAEAAAAFAAYAAAAGAAEAAAAGAAYAAAAGAAEAAAAHAAYAAAAGAAEAAAAIAAYAAAAGAAEAAAAJAAYAAAAGAAEAAAAKAAYAAAAGAAEAAAA=")
+tile_set = ExtResource("2_wxljx")
+
+[node name="Ysort" type="Node2D" parent="." unique_id=629670999]
+y_sort_enabled = true
+
+[node name="Player" parent="Ysort" unique_id=1857482001 node_paths=PackedStringArray("camera") instance=ExtResource("3_ore2n")]
+camera = NodePath("../../Camera")
+
+[node name="Flashlights" type="Node2D" parent="Ysort/Player" unique_id=1288390374 node_paths=PackedStringArray("player", "oscuridad", "circle", "main_flashlight")]
+script = ExtResource("4_j8dr7")
+flashlight_hitbox = ExtResource("5_d35yg")
+player = NodePath("..")
+oscuridad = NodePath("../../../Oscuridad")
+circle = NodePath("Circle")
+main_flashlight = NodePath("MainFlashlight")
+
+[node name="Circle" parent="Ysort/Player/Flashlights" unique_id=248202608 instance=ExtResource("5_d35yg")]
+circle = true
+
+[node name="MainFlashlight" parent="Ysort/Player/Flashlights" unique_id=920612020 instance=ExtResource("5_d35yg")]
+
+[node name="Oscuridad" type="Sprite2D" parent="." unique_id=1814100779 node_paths=PackedStringArray("player")]
+visible = false
+material = SubResource("ShaderMaterial_lu62f")
+scale = Vector2(20, 20)
+texture = ExtResource("7_x6h7h")
+script = ExtResource("8_rh8nd")
+player = NodePath("../Ysort/Player")
+
+[node name="Spawns" type="Node" parent="." unique_id=1430217005]
+
+[node name="0" type="Node2D" parent="Spawns" unique_id=617115276]
+position = Vector2(0, -64)
+
+[node name="1" type="Node2D" parent="Spawns" unique_id=1346037338]
+position = Vector2(-40, -64)
+
+[node name="2" type="Node2D" parent="Spawns" unique_id=1838856585]
+position = Vector2(40, -64)
+
+[node name="3" type="Node2D" parent="Spawns" unique_id=1895298569]
+position = Vector2(-104, -64)
+
+[node name="4" type="Node2D" parent="Spawns" unique_id=1886222218]
+position = Vector2(104, -64)
+
+[node name="5" type="Node2D" parent="Spawns" unique_id=933189406]
+position = Vector2(104, -24)
+
+[node name="6" type="Node2D" parent="Spawns" unique_id=1878403029]
+position = Vector2(104, 24)
+
+[node name="7" type="Node2D" parent="Spawns" unique_id=532227837]
+position = Vector2(64, 72)
+
+[node name="8" type="Node2D" parent="Spawns" unique_id=167878654]
+position = Vector2(-64, 72)
+
+[node name="9" type="Node2D" parent="Spawns" unique_id=549176479]
+position = Vector2(-104, 24)
+
+[node name="10" type="Node2D" parent="Spawns" unique_id=2067468361]
+position = Vector2(-104, -24)
+
+[node name="Screen" type="Node" parent="." unique_id=43860729]
+
+[node name="BackButton" parent="Screen" unique_id=1366739361 instance=ExtResource("9_p1u5v")]
+position = Vector2(-82, -44)
+scale = Vector2(0.1, 0.1)
+
+[node name="UI" type="Node2D" parent="Screen" unique_id=2146346001]
+
+[node name="Greenless" type="Sprite2D" parent="Screen/UI" unique_id=2043555631]
+modulate = Color(1, 0.49803922, 1, 1)
+position = Vector2(0, 48.5)
+scale = Vector2(6, 0.055)
+texture = ExtResource("13_x6h7h")
+
+[node name="Green" type="Sprite2D" parent="Screen/UI" unique_id=552723484]
+position = Vector2(0, 48.5)
+scale = Vector2(6, 0.055)
+texture = ExtResource("13_x6h7h")
+
+[node name="Points" type="Label" parent="Screen/UI" unique_id=1155722037]
+offset_left = -94.0
+offset_top = 42.0
+offset_right = -51.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.7514611, 0.751461, 0.751461, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "Pts: 44"
+vertical_alignment = 2
+
+[node name="Movement" type="Label" parent="Screen" unique_id=1130803866]
+visible = false
+z_index = 2
+offset_left = -96.0
+offset_top = -56.0
+offset_right = 96.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(0.6158285, 0.6158285, 0.6158285, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "WASD to move
+(you can also use arrow keys)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Flashlight" type="Label" parent="Screen" unique_id=747533917]
+visible = false
+z_index = 2
+offset_left = -96.0
+offset_top = 24.0
+offset_right = 96.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "Use your mouse to control the flashlight"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ghost1" type="Label" parent="Screen" unique_id=224958481]
+visible = false
+z_index = 2
+offset_left = -96.0
+offset_top = -56.0
+offset_right = 96.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "Use your flashlight
+to fend off the ghosts"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Points1" type="Label" parent="Screen" unique_id=361603773]
+visible = false
+z_index = 2
+offset_left = -96.0
+offset_top = -56.0
+offset_right = 96.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "You can get points by killing ghosts"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Points2" type="Label" parent="Screen" unique_id=40177553]
+visible = false
+z_index = 2
+offset_left = -96.0
+offset_top = -56.0
+offset_right = 96.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "Gather enough and you will
+recive a random upgrade"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Power1" type="Label" parent="Screen" unique_id=848370412]
+visible = false
+z_index = 2
+offset_left = -96.0
+offset_top = -56.0
+offset_right = 96.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "You can increase the flashlight
+power to deal more damage"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Power2" type="Label" parent="Screen" unique_id=144458351]
+visible = false
+z_index = 2
+offset_left = -96.0
+offset_top = 24.0
+offset_right = 96.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "This is 100% power"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Power3" type="Label" parent="Screen" unique_id=771549962]
+visible = false
+z_index = 2
+offset_left = -96.0
+offset_top = -56.0
+offset_right = 96.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "But you can go up to double
+of the maximun power!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Trapdoor" type="Label" parent="Screen" unique_id=1812599946]
+z_index = 2
+offset_left = -96.0
+offset_top = -56.0
+offset_right = 96.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "Find the trapdoor somewhere in the
+maze to advance to the next floor"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="King" type="Label" parent="Screen" unique_id=1993613823]
+visible = false
+z_index = 2
+offset_left = -96.0
+offset_top = -56.0
+offset_right = 96.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "Get to floor 10 to encounter
+the king ghost"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="King2" type="Label" parent="Screen" unique_id=51952393]
+visible = false
+z_index = 2
+offset_left = -96.0
+offset_top = 24.0
+offset_right = 96.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "Who is definitely not a bad drawing
+of king boo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="King3" type="Label" parent="Screen" unique_id=1735004085]
+visible = false
+z_index = 2
+offset_left = -96.0
+offset_top = -56.0
+offset_right = 96.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "Defeate him to enter 
+New Game + (or not, your call)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NGP1" type="Label" parent="Screen" unique_id=1660885295]
+visible = false
+z_index = 2
+offset_left = -96.0
+offset_top = -56.0
+offset_right = 96.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "In New Game +
+your power capacity will increase"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PowerTween" type="Label" parent="Screen" unique_id=1636451404]
+z_index = 2
+offset_left = -96.0
+offset_top = 24.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "Power: 100%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PowerTween2" type="Label" parent="Screen" unique_id=260024525]
+z_index = 2
+offset_top = 24.0
+offset_right = 96.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = " Max Power: 100%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NGP2" type="Label" parent="Screen" unique_id=1372642037]
+z_index = 2
+offset_left = -96.0
+offset_top = -56.0
+offset_right = 96.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "1000 points -> +100% max power"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NGP3" type="Label" parent="Screen" unique_id=175540463]
+visible = false
+z_index = 2
+offset_left = -96.0
+offset_top = -56.0
+offset_right = 96.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "But beware..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NGP4" type="Label" parent="Screen" unique_id=1159721180]
+visible = false
+z_index = 2
+offset_left = -96.0
+offset_top = 24.0
+offset_right = 96.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "Since the ghosts will
+get stronger as well"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="All" type="Label" parent="Screen" unique_id=732253527]
+visible = false
+z_index = 2
+offset_left = -96.0
+offset_top = 24.0
+offset_right = 96.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "That is all, I think"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="All2" type="Label" parent="Screen" unique_id=1780215659]
+visible = false
+z_index = 2
+offset_left = -140.0
+offset_top = -60.0
+offset_right = 52.0
+offset_bottom = -28.0
+theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+theme_override_fonts/font = ExtResource("10_ore2n")
+theme_override_font_sizes/font_size = 8
+text = "<- Return here"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=1226479433]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=442726732]
+stream = ExtResource("15_rh8nd")
+volume_db = -15.0
+autoplay = true
+bus = &"Song"
+
+[connection signal="hurted" from="Ysort/Player" to="." method="_on_player_hurted"]
+[connection signal="pressed" from="Screen/BackButton" to="." method="_on_back_button_pressed"]

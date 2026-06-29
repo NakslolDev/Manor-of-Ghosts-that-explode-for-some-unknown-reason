@@ -1,0 +1,23 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+Exports/
+
+.import/
+.export/
+.export_presets.cfg
+
+# Archivos temporales
+*.tmp
+
+# Mono/C#
+.mono/
+data_*/
+
+# Ejecutables (IMPORTANTE)
+*.exe
+*.msi
+*.zip
+*.rar
+*.7z

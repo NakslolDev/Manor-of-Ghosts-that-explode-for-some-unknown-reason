@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://i7smt5r47esm"]
+
+[ext_resource type="Script" uid="uid://dbeqsu6evyumq" path="res://Scenes/Upgrades/card.gd" id="1_uk4gv"]
+[ext_resource type="Texture2D" uid="uid://b2vxfw0ic8coh" path="res://Textures/Textures.png" id="2_ifhkk"]
+[ext_resource type="Script" uid="uid://b5fx5c8egge64" path="res://Scenes/Upgrades/Cards/Number.gd" id="3_ifhkk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(22, 41)
+
+[node name="Radar" type="Node2D" unique_id=1485529544 node_paths=PackedStringArray("title", "description", "sprite_2d")]
+script = ExtResource("1_uk4gv")
+card = 10
+title = NodePath("Title")
+description = NodePath("Description")
+sprite_2d = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1248409986]
+texture = ExtResource("2_ifhkk")
+region_enabled = true
+region_rect = Rect2(0, 160, 24, 40)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2045133741]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=25350646]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Title" type="Label" parent="." unique_id=1227816462]
+offset_left = 17.0
+offset_right = 57.0
+offset_bottom = 23.0
+text = "Radar Light"
+script = ExtResource("3_ifhkk")
+variable = "radar_light"
+
+[node name="Description" type="Label" parent="." unique_id=1831661088]
+offset_left = 17.0
+offset_top = 20.0
+offset_right = 57.0
+offset_bottom = 43.0
+text = "Creates a lesser flashlight that spins arroun you"
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

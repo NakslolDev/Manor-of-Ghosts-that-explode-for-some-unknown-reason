@@ -1,0 +1,244 @@
+[gd_scene format=3 uid="uid://cwqbx3vlsxb1b"]
+
+[ext_resource type="Script" uid="uid://bmlqg6xi6lyge" path="res://Scenes/MainMenu/credits.gd" id="1_d5xgc"]
+[ext_resource type="Texture2D" uid="uid://b3858w0af2rqu" path="res://Textures/Background.png" id="1_ygu12"]
+[ext_resource type="Shader" uid="uid://4rw7stu11y1r" path="res://Shaders/blur.gdshader" id="2_xwoq6"]
+[ext_resource type="PackedScene" uid="uid://2wv382vinevv" path="res://Scenes/MainMenu/back_button.tscn" id="4_lrpkp"]
+[ext_resource type="FontFile" uid="uid://jdakepf7xlh4" path="res://I-pixel-u.ttf" id="5_lrpkp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d5xgc"]
+shader = ExtResource("2_xwoq6")
+shader_parameter/blur_radius = 8
+shader_parameter/blur_scale = 3.0000001425
+shader_parameter/darkness = 0.8
+shader_parameter/desaturation = 0.0
+shader_parameter/fade_direction = 0
+shader_parameter/fade_cutoff = 1.0
+shader_parameter/fade_intensity = 2.0
+
+[node name="Credits" type="Control" unique_id=27733709]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_d5xgc")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1566986324]
+position = Vector2(960, 540)
+texture = ExtResource("1_ygu12")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1038540672]
+material = SubResource("ShaderMaterial_d5xgc")
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="BackButton" parent="." unique_id=1366739361 instance=ExtResource("4_lrpkp")]
+position = Vector2(120, 112)
+
+[node name="VScrollBar" type="ScrollContainer" parent="." unique_id=349244051]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 532.0
+offset_top = 82.0
+offset_right = -595.0
+offset_bottom = -106.0
+grow_horizontal = 2
+grow_vertical = 2
+scroll_vertical = 1340
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VScrollBar" unique_id=1093656568]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 40
+
+[node name="0" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=1512431155]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "Code & \"art\" & everything else
+not mentioned here:
+Me (Nakslol) :)"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="4" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=1157229673]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "8-bit level (song 1):
+Kevin MacLeod"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="4_4" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=292788865]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "8-bit boss (song 2):
+Kevin MacLeod"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="4_5" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=1149104688]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "Basement Floor (\"shop\" song):
+Kevin MacLeod again"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="4_2" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=1114312687]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "Kool kats (tutarial song):
+Surprise, it is Kevin MacLeod"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="4_3" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=988105742]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "AngloZulu (menu theme):
+It is all just Kevin MacLeod"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="4_6" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=1390447136]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "Angus Dei X (curse theme):
+...............................Mozart"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="7" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=704159625]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "King laugh:
+Me me that is my voice
+I am so proud and I want you
+to know I did it :)"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="3" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=1567222119]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "Explotion sound smol:
+CreatorAssets"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="2" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=782381218]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "Explotion sound big:
+jalastram"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="5" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=2105635643]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "Damage SFX:
+1bob"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="6" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=68237552]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "Upgrade SFX:
+CreatorAssets"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="8" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=1584527030]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "Reroll SFX:
+FX Vault"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="13" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=1687231095]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "Steps SFX:
+Geoff-Bremner"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="1" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=1781151207]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "Transition Shader:
+ gerardo-lcdf"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="9" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=888949365]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "Desaturation shader:
+ombarus"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="4_7" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=481829273]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "Angus Dei X is Kevin MacLeod btw. I know you got the sarcasm, but others not"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="10" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=821768715]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "Blur shader:
+sebashtioon"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="12" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=390241970]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "Rainbow shader:
+Exuin"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="11" type="RichTextLabel" parent="VScrollBar/VBoxContainer" unique_id=837389506]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("5_lrpkp")
+theme_override_font_sizes/normal_font_size = 40
+text = "Pixel font:
+IDK I had it for another proyect but I dont remember whose it is srry :("
+fit_content = true
+horizontal_alignment = 1
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

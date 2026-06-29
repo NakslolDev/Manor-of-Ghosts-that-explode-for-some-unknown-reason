@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://co478tqxrumb5"]
+
+[ext_resource type="Texture2D" uid="uid://dduojj17jopdp" path="res://Textures/Black.png" id="1_eg3uh"]
+[ext_resource type="Script" uid="uid://c8qsxluywhjsi" path="res://Scenes/BloodUpgrade/blood_upgrade.gd" id="1_fybyx"]
+[ext_resource type="Script" uid="uid://dik32iwsu1w8h" path="res://Scenes/MainGame/Hearts/hearts.gd" id="2_o6ouc"]
+[ext_resource type="PackedScene" uid="uid://srj5jmytor5s" path="res://Scenes/MainGame/Hearts/heart.tscn" id="3_fybyx"]
+[ext_resource type="FontFile" uid="uid://jdakepf7xlh4" path="res://I-pixel-u.ttf" id="5_h5li1"]
+[ext_resource type="AudioStream" uid="uid://bw2cho6pauttg" path="res://sounds/Kevin MacLeod_ Agnus Dei X [E1YGyb1dxJg].mp3" id="6_0dcub"]
+
+[node name="BloodUpgrade" type="Node" unique_id=1158718823 node_paths=PackedStringArray("hearts", "timer", "cursed_1", "cursed_2", "cursed_2_scale", "song")]
+script = ExtResource("1_fybyx")
+hearts = NodePath("Hearts")
+timer = NodePath("Timer")
+cursed_1 = NodePath("Cursed1")
+cursed_2 = NodePath("Cursed2Scale/Cursed2")
+cursed_2_scale = NodePath("Cursed2Scale")
+song = NodePath("Song")
+
+[node name="Timer" type="Timer" parent="." unique_id=1237410907]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=157993121]
+scale = Vector2(15.125, 8.5)
+texture = ExtResource("1_eg3uh")
+
+[node name="Hearts" type="Node2D" parent="." unique_id=1637846648]
+script = ExtResource("2_o6ouc")
+heart = ExtResource("3_fybyx")
+centered = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2085779965]
+zoom = Vector2(20, 20)
+
+[node name="Cursed1" type="Label" parent="." unique_id=1622771062]
+modulate = Color(0.44705883, 0.44705883, 0.44705883, 1)
+offset_left = -58.0
+offset_top = -27.0
+offset_right = 58.0
+offset_bottom = -6.0
+theme_override_fonts/font = ExtResource("5_h5li1")
+theme_override_font_sizes/font_size = 8
+text = "You are cursed"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cursed2Scale" type="Node2D" parent="." unique_id=164133706]
+
+[node name="Cursed2" type="Label" parent="Cursed2Scale" unique_id=2109787147]
+modulate = Color(0.446777, 0.44677705, 0.44677705, 1)
+offset_left = -58.0
+offset_top = 6.0
+offset_right = 58.0
+offset_bottom = 27.0
+theme_override_fonts/font = ExtResource("5_h5li1")
+theme_override_font_sizes/font_size = 8
+text = "Greed"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Song" type="AudioStreamPlayer" parent="." unique_id=2054399659]
+stream = ExtResource("6_0dcub")
+volume_db = -10.0
+bus = &"Song"

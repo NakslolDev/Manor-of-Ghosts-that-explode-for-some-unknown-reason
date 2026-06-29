@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dru3qvk8r1aqh"
+path="res://.godot/imported/Kevin MacLeod_ 8bit Dungeon Level [xobgCef5tjA].ogg-018b0cd05a1bb21ebad351cb13e030c3.oggvorbisstr"
+
+[deps]
+
+source_file="res://sounds/Kevin MacLeod_ 8bit Dungeon Level [xobgCef5tjA].ogg"
+dest_files=["res://.godot/imported/Kevin MacLeod_ 8bit Dungeon Level [xobgCef5tjA].ogg-018b0cd05a1bb21ebad351cb13e030c3.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

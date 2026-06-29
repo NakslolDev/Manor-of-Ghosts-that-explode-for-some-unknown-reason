@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://btio38wx76w76"]
+
+[ext_resource type="Script" uid="uid://dbeqsu6evyumq" path="res://Scenes/Upgrades/card.gd" id="1_17wm0"]
+[ext_resource type="Shader" uid="uid://q67vt0gsyubh" path="res://Shaders/rainbow.gdshader" id="2_aat1b"]
+[ext_resource type="Texture2D" uid="uid://b2vxfw0ic8coh" path="res://Textures/Textures.png" id="2_mwgqg"]
+[ext_resource type="Script" uid="uid://b5fx5c8egge64" path="res://Scenes/Upgrades/Cards/Number.gd" id="3_mwgqg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8eydi"]
+shader = ExtResource("2_aat1b")
+shader_parameter/strength = 0.5
+shader_parameter/speed = 0.30000001425
+shader_parameter/angle = 315.0000149625
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(22, 41)
+
+[node name="Stack" type="Node2D" unique_id=1485529544 node_paths=PackedStringArray("title", "description", "sprite_2d")]
+script = ExtResource("1_17wm0")
+card = 23
+title = NodePath("Title")
+description = NodePath("Description")
+sprite_2d = NodePath("RainbowTablet")
+
+[node name="RainbowTablet" type="Sprite2D" parent="." unique_id=1759544050]
+material = SubResource("ShaderMaterial_8eydi")
+texture = ExtResource("2_mwgqg")
+region_enabled = true
+region_rect = Rect2(96, 120, 24, 40)
+
+[node name="Sprite2D" type="Sprite2D" parent="RainbowTablet" unique_id=1248409986]
+texture = ExtResource("2_mwgqg")
+region_enabled = true
+region_rect = Rect2(120, 120, 24, 40)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2045133741]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=25350646]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Title" type="Label" parent="." unique_id=1227816462]
+offset_left = 17.0
+offset_right = 57.0
+offset_bottom = 23.0
+text = "Stack"
+script = ExtResource("3_mwgqg")
+variable = "stack"
+
+[node name="Description" type="Label" parent="." unique_id=1831661088]
+offset_left = 17.0
+offset_top = 20.0
+offset_right = 57.0
+offset_bottom = 43.0
+text = "Stack the damage of one more light"
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

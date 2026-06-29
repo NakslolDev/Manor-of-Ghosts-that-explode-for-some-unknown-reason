@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://bh6fuqhlfpls8"]
+
+[ext_resource type="Script" uid="uid://5ycyjq8k0ak2" path="res://Scenes/Enemies/King/KingAI.gd" id="1_mirtf"]
+[ext_resource type="PackedScene" uid="uid://sh7827ocxqdn" path="res://Scenes/Enemies/Explotion/bigexplotion.tscn" id="2_be64v"]
+[ext_resource type="PackedScene" uid="uid://0kbiife4agln" path="res://Scenes/Hearts/Red/red.tscn" id="3_1ywn3"]
+[ext_resource type="PackedScene" uid="uid://dqxdfvwgiigk4" path="res://Scenes/Hearts/Blue/blue.tscn" id="4_1cia8"]
+[ext_resource type="Texture2D" uid="uid://b2vxfw0ic8coh" path="res://Textures/Textures.png" id="5_jtl7y"]
+[ext_resource type="PackedScene" uid="uid://cxfi3ot6y3m6x" path="res://Scenes/Enemies/King/bullet.tscn" id="5_jx0ob"]
+[ext_resource type="PackedScene" uid="uid://btekop0y05opf" path="res://Scenes/Enemies/CiberGhost/ciber_ghost.tscn" id="6_neg45"]
+[ext_resource type="AudioStream" uid="uid://yrkr0uwe8aas" path="res://sounds/KingLaugh1.ogg" id="7_be64v"]
+[ext_resource type="AudioStream" uid="uid://c625o7xruvxco" path="res://sounds/KingLaugh2.ogg" id="8_neg45"]
+[ext_resource type="AudioStream" uid="uid://c2rbkvl2gn7h1" path="res://sounds/KingLaugh3.ogg" id="9_5d1ps"]
+[ext_resource type="AudioStream" uid="uid://k1dt84vgt73p" path="res://sounds/KingLaugh4.ogg" id="10_5d1ps"]
+[ext_resource type="AudioStream" uid="uid://3imln1vigyhp" path="res://sounds/717768__1bob__death-sound.wav" id="11_neg45"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ywn3"]
+atlas = ExtResource("5_jtl7y")
+region = Rect2(0, 80, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mirtf"]
+atlas = ExtResource("5_jtl7y")
+region = Rect2(48, 80, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jx0ob"]
+atlas = ExtResource("5_jtl7y")
+region = Rect2(24, 80, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ywn3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mirtf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jx0ob")
+}],
+"loop": 1,
+"name": &"laugh",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(16, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(26, 26)
+
+[node name="King" type="CharacterBody2D" unique_id=689039390 node_paths=PackedStringArray("area", "sprite", "attack", "animated_sprite_2d", "spikes", "laugh", "bullets")]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_mirtf")
+area = NodePath("Area")
+sprite = NodePath("AnimatedSprite2D")
+explotion = ExtResource("2_be64v")
+red_heart = ExtResource("3_1ywn3")
+blue_heart = ExtResource("4_1cia8")
+bullet_scene = ExtResource("5_jx0ob")
+cibers = ExtResource("6_neg45")
+attack = NodePath("Attack")
+animated_sprite_2d = NodePath("AnimatedSprite2D")
+spikes = NodePath("Spikes")
+streams = Array[AudioStream]([ExtResource("7_be64v"), ExtResource("8_neg45"), ExtResource("9_5d1ps"), ExtResource("10_5d1ps")])
+laugh = NodePath("laugh")
+bullets = NodePath("Bullets")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=781147785]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"laugh"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1186612452]
+position = Vector2(-1, 0.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Area" type="Area2D" parent="." unique_id=461271262]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area" unique_id=670660462]
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="Attack" type="Timer" parent="." unique_id=1128993180]
+one_shot = true
+
+[node name="Spikes" type="Timer" parent="." unique_id=911861679]
+one_shot = true
+
+[node name="laugh" type="AudioStreamPlayer2D" parent="." unique_id=1569461021]
+stream = ExtResource("7_be64v")
+bus = &"KingLaugh"
+
+[node name="Bullets" type="AudioStreamPlayer2D" parent="." unique_id=724641875]
+stream = ExtResource("11_neg45")
+volume_db = -10.0
+pitch_scale = 2.5
+bus = &"SFX"
+
+[connection signal="timeout" from="Attack" to="." method="_on_attack_timeout"]
+[connection signal="timeout" from="Spikes" to="." method="_on_spikes_timeout"]

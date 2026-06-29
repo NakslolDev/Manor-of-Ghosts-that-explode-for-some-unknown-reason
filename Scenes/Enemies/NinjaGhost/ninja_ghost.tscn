@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://c15v0qv3v3t62"]
+
+[ext_resource type="Script" uid="uid://cglaxegvq6ugu" path="res://Scenes/Enemies/GhostAI.gd" id="1_8tgqs"]
+[ext_resource type="PackedScene" uid="uid://cgg1u2mlhmmns" path="res://Scenes/Enemies/Explotion/explotion.tscn" id="2_rjrat"]
+[ext_resource type="PackedScene" uid="uid://0kbiife4agln" path="res://Scenes/Hearts/Red/red.tscn" id="3_c62ux"]
+[ext_resource type="PackedScene" uid="uid://dqxdfvwgiigk4" path="res://Scenes/Hearts/Blue/blue.tscn" id="4_03ltc"]
+[ext_resource type="Texture2D" uid="uid://b2vxfw0ic8coh" path="res://Textures/Textures.png" id="5_mj1c5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8tgqs"]
+atlas = ExtResource("5_mj1c5")
+region = Rect2(16, 56, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8tgqs")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(6, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(9, 9)
+
+[node name="NinjaGhost" type="CharacterBody2D" unique_id=689039390 node_paths=PackedStringArray("area", "sprite")]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_8tgqs")
+hp = 0.4
+speed = 75.0
+circular_speed = 5.0
+points = 0
+area = NodePath("Area")
+sprite = NodePath("AnimatedSprite2D")
+explotion = ExtResource("2_rjrat")
+red_heart = ExtResource("3_c62ux")
+blue_heart = ExtResource("4_03ltc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=781147785]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1186612452]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Area" type="Area2D" parent="." unique_id=461271262]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area" unique_id=670660462]
+shape = SubResource("RectangleShape2D_yf5fn")

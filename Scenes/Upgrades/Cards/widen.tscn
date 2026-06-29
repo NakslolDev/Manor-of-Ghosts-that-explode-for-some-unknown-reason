@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cdylaxxvri3vk"]
+
+[ext_resource type="Script" uid="uid://dbeqsu6evyumq" path="res://Scenes/Upgrades/card.gd" id="1_5rd0m"]
+[ext_resource type="Texture2D" uid="uid://b2vxfw0ic8coh" path="res://Textures/Textures.png" id="1_ac1p4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(22, 41)
+
+[node name="Widen" type="Node2D" unique_id=1485529544 node_paths=PackedStringArray("title", "description", "sprite_2d")]
+script = ExtResource("1_5rd0m")
+title = NodePath("Title")
+description = NodePath("Description")
+sprite_2d = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1248409986]
+texture = ExtResource("1_ac1p4")
+region_enabled = true
+region_rect = Rect2(0, 200, 24, 40)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2045133741]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=25350646]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Title" type="Label" parent="." unique_id=1227816462]
+offset_left = 17.0
+offset_right = 57.0
+offset_bottom = 23.0
+text = "Widen"
+
+[node name="Description" type="Label" parent="." unique_id=1831661088]
+offset_left = 17.0
+offset_top = 20.0
+offset_right = 57.0
+offset_bottom = 43.0
+text = "Widens the angle of the flashlight +15º"
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

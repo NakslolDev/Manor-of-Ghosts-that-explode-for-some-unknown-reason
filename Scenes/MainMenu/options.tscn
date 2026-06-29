@@ -1,0 +1,284 @@
+[gd_scene format=3 uid="uid://dpqfscq470vro"]
+
+[ext_resource type="Script" uid="uid://usmi6kinmtpy" path="res://Scenes/MainGame/options.gd" id="1_ojfd6"]
+[ext_resource type="Texture2D" uid="uid://b3858w0af2rqu" path="res://Textures/Background.png" id="2_ekk5c"]
+[ext_resource type="Shader" uid="uid://4rw7stu11y1r" path="res://Shaders/blur.gdshader" id="3_knem0"]
+[ext_resource type="PackedScene" uid="uid://2wv382vinevv" path="res://Scenes/MainMenu/back_button.tscn" id="4_knem0"]
+[ext_resource type="FontFile" uid="uid://jdakepf7xlh4" path="res://I-pixel-u.ttf" id="5_knem0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4rjex"]
+shader = ExtResource("3_knem0")
+shader_parameter/blur_radius = 8
+shader_parameter/blur_scale = 3.0000001425
+shader_parameter/darkness = 0.8
+shader_parameter/desaturation = 0.0
+shader_parameter/fade_direction = 0
+shader_parameter/fade_cutoff = 1.0
+shader_parameter/fade_intensity = 2.0
+
+[node name="Options" type="Control" unique_id=415743115 node_paths=PackedStringArray("master_h_slider", "music_h_slider", "sfx_h_slider", "compass", "window", "extra_lives", "no_time", "reroll", "skip", "heal")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_ojfd6")
+master_h_slider = NodePath("EverythingIDK/Audio/Master/HSlider")
+music_h_slider = NodePath("EverythingIDK/Audio/Music/HSlider")
+sfx_h_slider = NodePath("EverythingIDK/Audio/SFX/HSlider")
+compass = NodePath("EverythingIDK/Cheats/HBoxContainer/VBoxContainer/Compass")
+window = NodePath("EverythingIDK/Misc/Window")
+extra_lives = NodePath("EverythingIDK/Cheats/HBoxContainer/VBoxContainer/ExtraLives")
+no_time = NodePath("EverythingIDK/Cheats/HBoxContainer/VBoxContainer/NoTime")
+reroll = NodePath("EverythingIDK/Cheats/HBoxContainer/VBoxContainer2/Reroll")
+skip = NodePath("EverythingIDK/Cheats/HBoxContainer/VBoxContainer2/Skip")
+heal = NodePath("EverythingIDK/Cheats/HBoxContainer/VBoxContainer2/Heal")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=2131755118]
+position = Vector2(960, 540)
+texture = ExtResource("2_ekk5c")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1221555596]
+material = SubResource("ShaderMaterial_4rjex")
+layout_mode = 1
+anchors_preset = -1
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="BackButton" parent="." unique_id=1366739361 instance=ExtResource("4_knem0")]
+position = Vector2(120, 112)
+
+[node name="EverythingIDK" type="HBoxContainer" parent="." unique_id=454904853]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 192.0
+offset_right = -192.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="Audio" type="VBoxContainer" parent="EverythingIDK" unique_id=814573728]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="Audio" type="Label" parent="EverythingIDK/Audio" unique_id=234690566]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_knem0")
+theme_override_font_sizes/font_size = 64
+text = "Audio"
+horizontal_alignment = 1
+
+[node name="Master" type="VBoxContainer" parent="EverythingIDK/Audio" unique_id=620380161]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="EverythingIDK/Audio/Master" unique_id=1148248831]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_knem0")
+theme_override_font_sizes/font_size = 64
+text = "Master"
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="EverythingIDK/Audio/Master" unique_id=1040578491]
+layout_mode = 2
+max_value = 2.0
+step = 0.1
+scrollable = false
+
+[node name="Music" type="VBoxContainer" parent="EverythingIDK/Audio" unique_id=1850839022]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="EverythingIDK/Audio/Music" unique_id=611114059]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_knem0")
+theme_override_font_sizes/font_size = 64
+text = "Music"
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="EverythingIDK/Audio/Music" unique_id=527614617]
+layout_mode = 2
+max_value = 2.0
+step = 0.1
+scrollable = false
+
+[node name="SFX" type="VBoxContainer" parent="EverythingIDK/Audio" unique_id=2143980679]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="EverythingIDK/Audio/SFX" unique_id=1518107744]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_knem0")
+theme_override_font_sizes/font_size = 64
+text = "SFX"
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="EverythingIDK/Audio/SFX" unique_id=119675006]
+layout_mode = 2
+max_value = 2.0
+step = 0.1
+
+[node name="Misc" type="VBoxContainer" parent="EverythingIDK" unique_id=1668493924]
+layout_mode = 2
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="Window" type="Label" parent="EverythingIDK/Misc" unique_id=618582433]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_knem0")
+theme_override_font_sizes/font_size = 64
+text = "Windowed"
+
+[node name="WindowButton" type="Button" parent="EverythingIDK/Misc/Window" unique_id=111107643]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -20.0
+offset_top = 7.0
+offset_right = 286.0
+offset_bottom = 84.0
+
+[node name="Cheats" type="VBoxContainer" parent="EverythingIDK" unique_id=1660623453]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EverythingIDK/Cheats" unique_id=805071662]
+layout_mode = 2
+
+[node name="Cheats" type="Label" parent="EverythingIDK/Cheats/VBoxContainer" unique_id=2100966867]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_knem0")
+theme_override_font_sizes/font_size = 64
+text = "Cheats"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="EverythingIDK/Cheats/VBoxContainer" unique_id=1494385555]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_knem0")
+theme_override_font_sizes/font_size = 24
+text = "(use as wanted)"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="EverythingIDK/Cheats" unique_id=1553022080]
+layout_mode = 2
+theme_override_constants/separation = 60
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EverythingIDK/Cheats/HBoxContainer" unique_id=1604606096]
+layout_mode = 2
+theme_override_constants/separation = 60
+
+[node name="Compass" type="Label" parent="EverythingIDK/Cheats/HBoxContainer/VBoxContainer" unique_id=552956168]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_knem0")
+theme_override_font_sizes/font_size = 64
+text = "Compass
+Always On"
+
+[node name="CompassButton" type="Button" parent="EverythingIDK/Cheats/HBoxContainer/VBoxContainer/Compass" unique_id=1622436947]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -20.0
+offset_top = 7.0
+offset_right = 340.0
+offset_bottom = 175.0
+
+[node name="ExtraLives" type="Label" parent="EverythingIDK/Cheats/HBoxContainer/VBoxContainer" unique_id=589461992]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_knem0")
+theme_override_font_sizes/font_size = 64
+text = "Extra
+Health: 0"
+
+[node name="ExtraLivesButton" type="Button" parent="EverythingIDK/Cheats/HBoxContainer/VBoxContainer/ExtraLives" unique_id=610586481]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -20.0
+offset_top = 7.0
+offset_right = 340.0
+offset_bottom = 175.0
+
+[node name="NoTime" type="Label" parent="EverythingIDK/Cheats/HBoxContainer/VBoxContainer" unique_id=1379924385]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_knem0")
+theme_override_font_sizes/font_size = 64
+text = "No Time
+Pressure"
+
+[node name="NoTimeButton" type="Button" parent="EverythingIDK/Cheats/HBoxContainer/VBoxContainer/NoTime" unique_id=2109388383]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -20.0
+offset_top = 7.0
+offset_right = 340.0
+offset_bottom = 175.0
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="EverythingIDK/Cheats/HBoxContainer" unique_id=1818670401]
+layout_mode = 2
+theme_override_constants/separation = 60
+
+[node name="Heal" type="Label" parent="EverythingIDK/Cheats/HBoxContainer/VBoxContainer2" unique_id=533606040]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_knem0")
+theme_override_font_sizes/font_size = 64
+text = "Heal On
+Upgrades"
+
+[node name="HealButton" type="Button" parent="EverythingIDK/Cheats/HBoxContainer/VBoxContainer2/Heal" unique_id=832616350]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -20.0
+offset_top = 7.0
+offset_right = 340.0
+offset_bottom = 175.0
+
+[node name="Reroll" type="Label" parent="EverythingIDK/Cheats/HBoxContainer/VBoxContainer2" unique_id=109645848]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_knem0")
+theme_override_font_sizes/font_size = 64
+text = "Infinite
+Rerolls"
+
+[node name="RerollButton" type="Button" parent="EverythingIDK/Cheats/HBoxContainer/VBoxContainer2/Reroll" unique_id=337431005]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -20.0
+offset_top = 7.0
+offset_right = 340.0
+offset_bottom = 175.0
+
+[node name="Skip" type="Label" parent="EverythingIDK/Cheats/HBoxContainer/VBoxContainer2" unique_id=1678053041]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_knem0")
+theme_override_font_sizes/font_size = 64
+text = "Skipping
+Rounds"
+
+[node name="SkipButton" type="Button" parent="EverythingIDK/Cheats/HBoxContainer/VBoxContainer2/Skip" unique_id=947029214]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -20.0
+offset_top = 7.0
+offset_right = 340.0
+offset_bottom = 175.0
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="drag_ended" from="EverythingIDK/Audio/Master/HSlider" to="." method="_on_master_h_slider_drag_ended"]
+[connection signal="drag_ended" from="EverythingIDK/Audio/Music/HSlider" to="." method="_on_music_h_slider_drag_ended"]
+[connection signal="drag_ended" from="EverythingIDK/Audio/SFX/HSlider" to="." method="_on_sfx_h_slider_drag_ended"]
+[connection signal="pressed" from="EverythingIDK/Misc/Window/WindowButton" to="." method="_on_window_button_pressed"]
+[connection signal="button_down" from="EverythingIDK/Cheats/HBoxContainer/VBoxContainer/Compass/CompassButton" to="." method="_on_compass_button_pressed"]
+[connection signal="button_down" from="EverythingIDK/Cheats/HBoxContainer/VBoxContainer/ExtraLives/ExtraLivesButton" to="." method="_on_extra_lives_button_button_down"]
+[connection signal="button_down" from="EverythingIDK/Cheats/HBoxContainer/VBoxContainer/NoTime/NoTimeButton" to="." method="_on_no_time_button_button_down"]
+[connection signal="button_down" from="EverythingIDK/Cheats/HBoxContainer/VBoxContainer2/Heal/HealButton" to="." method="_on_heal_button_button_down"]
+[connection signal="button_down" from="EverythingIDK/Cheats/HBoxContainer/VBoxContainer2/Reroll/RerollButton" to="." method="_on_reroll_button_button_down"]
+[connection signal="button_down" from="EverythingIDK/Cheats/HBoxContainer/VBoxContainer2/Skip/SkipButton" to="." method="_on_skip_button_button_down"]

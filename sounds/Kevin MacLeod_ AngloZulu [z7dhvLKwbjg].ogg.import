@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b2h0mtbfd6igy"
+path="res://.godot/imported/Kevin MacLeod_ AngloZulu [z7dhvLKwbjg].ogg-e72196e0bc0b3cae83e106519e6d09d3.oggvorbisstr"
+
+[deps]
+
+source_file="res://sounds/Kevin MacLeod_ AngloZulu [z7dhvLKwbjg].ogg"
+dest_files=["res://.godot/imported/Kevin MacLeod_ AngloZulu [z7dhvLKwbjg].ogg-e72196e0bc0b3cae83e106519e6d09d3.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

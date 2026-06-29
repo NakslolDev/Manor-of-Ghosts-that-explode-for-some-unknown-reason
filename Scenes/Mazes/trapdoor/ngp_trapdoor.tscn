@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://npfuyq6h2iab"]
+
+[ext_resource type="Texture2D" uid="uid://b2vxfw0ic8coh" path="res://Textures/Textures.png" id="1_rrr55"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ghyxu"]
+size = Vector2(6, 6)
+
+[node name="Trapdoor" type="Node2D" unique_id=1992536017]
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=102828944]
+scale = Vector2(0.9999995, 1)
+texture = ExtResource("1_rrr55")
+region_enabled = true
+region_rect = Rect2(72, 16, 8, 8)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=341842060]
+collision_layer = 64
+collision_mask = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=573723506]
+shape = SubResource("RectangleShape2D_ghyxu")

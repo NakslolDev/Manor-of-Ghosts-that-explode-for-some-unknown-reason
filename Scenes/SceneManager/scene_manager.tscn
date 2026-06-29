@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://doed37hljlalf"]
+
+[ext_resource type="Script" uid="uid://cpjqsjka7fxqh" path="res://Scenes/SceneManager/scene_manager.gd" id="1_jwq4x"]
+[ext_resource type="PackedScene" uid="uid://g2imlbrh5f08" path="res://Scenes/MainMenu/main_menu.tscn" id="2_vun0i"]
+[ext_resource type="PackedScene" uid="uid://bct5ajaslrn8h" path="res://Scenes/MainGame/main_game.tscn" id="3_ooguj"]
+[ext_resource type="PackedScene" uid="uid://v5jwh3abji" path="res://Scenes/Upgrades/upgrades.tscn" id="4_ooguj"]
+[ext_resource type="Shader" uid="uid://ba8yffiykm1lh" path="res://Shaders/pixelate.gdshader" id="4_vun0i"]
+[ext_resource type="PackedScene" uid="uid://co478tqxrumb5" path="res://Scenes/BloodUpgrade/blood_upgrade.tscn" id="5_m20fe"]
+[ext_resource type="PackedScene" uid="uid://dtbcyj0j67x08" path="res://Scenes/GameOver/game_over.tscn" id="5_mg87v"]
+[ext_resource type="PackedScene" uid="uid://dpqfscq470vro" path="res://Scenes/MainMenu/options.tscn" id="6_6m3a3"]
+[ext_resource type="PackedScene" uid="uid://cwqbx3vlsxb1b" path="res://Scenes/MainMenu/credits.tscn" id="6_x7j7s"]
+[ext_resource type="PackedScene" uid="uid://8lfnyul6uvb2" path="res://Scenes/MainMenu/how_2_play.tscn" id="7_yctnc"]
+[ext_resource type="AudioStream" uid="uid://dknm2erdjkpq5" path="res://sounds/Kevin MacLeod_ Basement Floor [kO3NoThz2GQ].ogg" id="10_4dw3e"]
+[ext_resource type="PackedScene" uid="uid://dnrl850drst30" path="res://Scenes/MainMenu/read_me.tscn" id="10_dkm64"]
+[ext_resource type="AudioStream" uid="uid://dru3qvk8r1aqh" path="res://sounds/Kevin MacLeod_ 8bit Dungeon Level [xobgCef5tjA].ogg" id="10_yctnc"]
+[ext_resource type="AudioStream" uid="uid://bbkcld0cgc12v" path="res://sounds/Kevin MacLeod_ 8bit Dungeon Boss [3l7tuhHdke4].ogg" id="11_vrn3f"]
+[ext_resource type="AudioStream" uid="uid://b2h0mtbfd6igy" path="res://sounds/Kevin MacLeod_ AngloZulu [z7dhvLKwbjg].ogg" id="11_yctnc"]
+[ext_resource type="AudioStream" uid="uid://bw2cho6pauttg" path="res://sounds/Kevin MacLeod_ Agnus Dei X [E1YGyb1dxJg].mp3" id="12_vrn3f"]
+[ext_resource type="Script" uid="uid://isheug7hbv75" path="res://Scenes/SceneManager/loopingsong.gd" id="16_xdxr0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+shader = ExtResource("4_vun0i")
+shader_parameter/progress_trans = 0.0
+shader_parameter/transition_color = Color(0, 0, 0, 1)
+
+[node name="SceneManager" type="Node" unique_id=1771717682 node_paths=PackedStringArray("transition", "song", "main_menu_song")]
+script = ExtResource("1_jwq4x")
+transition = NodePath("Shader/ColorRect")
+main_menu = ExtResource("2_vun0i")
+main_game = ExtResource("3_ooguj")
+upgrades = ExtResource("4_ooguj")
+blood_upgrades = ExtResource("5_m20fe")
+game_over = ExtResource("5_mg87v")
+options = ExtResource("6_6m3a3")
+how2play = ExtResource("7_yctnc")
+credits = ExtResource("6_x7j7s")
+readme = ExtResource("10_dkm64")
+song = NodePath("Song")
+main_menu_song = NodePath("MainMenuSong")
+canciones = Array[AudioStream]([ExtResource("10_yctnc"), ExtResource("10_4dw3e"), ExtResource("11_vrn3f"), ExtResource("12_vrn3f")])
+
+[node name="Shader" type="CanvasLayer" parent="." unique_id=1046446394]
+
+[node name="ColorRect" type="ColorRect" parent="Shader" unique_id=1583080494]
+material = SubResource("ShaderMaterial_g4v7s")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Song" type="AudioStreamPlayer" parent="." unique_id=798850628]
+stream = ExtResource("10_yctnc")
+volume_db = -15.0
+bus = &"Song"
+script = ExtResource("16_xdxr0")
+
+[node name="MainMenuSong" type="AudioStreamPlayer" parent="." unique_id=64736415]
+stream = ExtResource("11_yctnc")
+volume_db = -15.0
+bus = &"Song"
+parameters/looping = true
+script = ExtResource("16_xdxr0")
+
+[connection signal="finished" from="Song" to="Song" method="_on_finished"]
+[connection signal="finished" from="MainMenuSong" to="MainMenuSong" method="_on_finished"]

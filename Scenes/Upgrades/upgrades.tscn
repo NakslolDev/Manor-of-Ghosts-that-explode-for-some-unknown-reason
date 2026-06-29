@@ -1,0 +1,237 @@
+[gd_scene format=3 uid="uid://v5jwh3abji"]
+
+[ext_resource type="PackedScene" uid="uid://cdylaxxvri3vk" path="res://Scenes/Upgrades/Cards/widen.tscn" id="1_380rc"]
+[ext_resource type="Script" uid="uid://b8duf07jb2les" path="res://Scenes/Upgrades/upgrades.gd" id="1_j5lgr"]
+[ext_resource type="PackedScene" uid="uid://dc6y3ggdftmmj" path="res://Scenes/Upgrades/Cards/suck_it.tscn" id="3_1rh5n"]
+[ext_resource type="PackedScene" uid="uid://i7smt5r47esm" path="res://Scenes/Upgrades/Cards/radar_light.tscn" id="3_tffgv"]
+[ext_resource type="PackedScene" uid="uid://dp5ijxwp4r8l2" path="res://Scenes/Upgrades/Cards/brighter.tscn" id="3_whxph"]
+[ext_resource type="PackedScene" uid="uid://5vx87urrjwpo" path="res://Scenes/Upgrades/Cards/longer.tscn" id="4_43a4u"]
+[ext_resource type="PackedScene" uid="uid://br2yfws8blmgu" path="res://Scenes/Upgrades/Cards/heal.tscn" id="5_cchnt"]
+[ext_resource type="PackedScene" uid="uid://bl12cre4bfqwj" path="res://Scenes/Upgrades/Cards/red_heart.tscn" id="6_g8bea"]
+[ext_resource type="PackedScene" uid="uid://ctoeiniikdwl" path="res://Scenes/Upgrades/Cards/blue_heart.tscn" id="7_2kkay"]
+[ext_resource type="PackedScene" uid="uid://mqsraa64u3gl" path="res://Scenes/Upgrades/Cards/personal_brightness.tscn" id="8_dfdu3"]
+[ext_resource type="PackedScene" uid="uid://c1onge2hly6r0" path="res://Scenes/Upgrades/Cards/personal_brightness_up.tscn" id="9_vvqxv"]
+[ext_resource type="PackedScene" uid="uid://brxcu88nbhhsj" path="res://Scenes/Upgrades/Cards/fast.tscn" id="10_3jeyo"]
+[ext_resource type="PackedScene" uid="uid://btio38wx76w76" path="res://Scenes/Upgrades/Cards/stack.tscn" id="11_73nkl"]
+[ext_resource type="PackedScene" uid="uid://k0ulidql2j3" path="res://Scenes/Upgrades/Cards/compass.tscn" id="11_e1ifv"]
+[ext_resource type="PackedScene" uid="uid://bbb8qyf5iwsls" path="res://Scenes/Upgrades/Cards/vengeance.tscn" id="11_t2wf3"]
+[ext_resource type="PackedScene" uid="uid://dtmhrq0v5xvf4" path="res://Scenes/Upgrades/Cards/linger_light.tscn" id="13_43a4u"]
+[ext_resource type="PackedScene" uid="uid://d4hwpr8uhfg0v" path="res://Scenes/Upgrades/Cards/blood_sacrifice.tscn" id="14_cchnt"]
+[ext_resource type="PackedScene" uid="uid://bsbunsfis3v7c" path="res://Scenes/Upgrades/Cards/kills_to_heals.tscn" id="15_g8bea"]
+[ext_resource type="PackedScene" uid="uid://nnnc00x5lb0c" path="res://Scenes/Upgrades/Cards/protection_neckless.tscn" id="16_2kkay"]
+[ext_resource type="PackedScene" uid="uid://m620dfv3umrh" path="res://Scenes/Upgrades/Cards/concentrated_light.tscn" id="17_vvqxv"]
+[ext_resource type="PackedScene" uid="uid://cp81ssrb514qr" path="res://Scenes/Upgrades/Cards/short_light.tscn" id="18_4suxo"]
+[ext_resource type="PackedScene" uid="uid://bxy2k4csjw1fd" path="res://Scenes/Upgrades/Cards/power_spin.tscn" id="18_dfdu3"]
+[ext_resource type="AudioStream" uid="uid://b5j64rl1ksbcq" path="res://sounds/8-BitCoin.ogg" id="20_3jeyo"]
+[ext_resource type="Texture2D" uid="uid://t83pj0uylocu" path="res://Textures/ShopBG.png" id="20_5quop"]
+[ext_resource type="Texture2D" uid="uid://dlotbgvwpgrwl" path="res://Textures/Shopkeeper.png" id="20_ilut1"]
+[ext_resource type="Script" uid="uid://dik32iwsu1w8h" path="res://Scenes/MainGame/Hearts/hearts.gd" id="20_nyt7i"]
+[ext_resource type="PackedScene" uid="uid://srj5jmytor5s" path="res://Scenes/MainGame/Hearts/heart.tscn" id="21_0ma6k"]
+[ext_resource type="Script" uid="uid://de7ki2h6orhhf" path="res://Scenes/Upgrades/shopkeeper.gd" id="21_5quop"]
+[ext_resource type="PackedScene" uid="uid://b6wkk4b5d54wt" path="res://Scenes/Upgrades/Cards/chain_reaction.tscn" id="21_ft22d"]
+[ext_resource type="Shader" uid="uid://4rw7stu11y1r" path="res://Shaders/blur.gdshader" id="22_4suxo"]
+[ext_resource type="Script" uid="uid://cx0wwpa7obiy3" path="res://Scenes/MainGame/points.gd" id="22_nc0o6"]
+[ext_resource type="AudioStream" uid="uid://b17cdomawoa6d" path="res://sounds/Reroll1.ogg" id="22_r5nax"]
+[ext_resource type="PackedScene" uid="uid://kj5cka4uieoa" path="res://Scenes/Upgrades/Cards/fuse_lights.tscn" id="22_td23t"]
+[ext_resource type="AudioStream" uid="uid://d1uc68yabug4w" path="res://sounds/Reroll2.ogg" id="23_a2pmt"]
+[ext_resource type="PackedScene" uid="uid://cq305i60vf0wn" path="res://Scenes/Upgrades/Cards/time_attack.tscn" id="23_tayxx"]
+[ext_resource type="Texture2D" uid="uid://dg443w7x7swn6" path="res://Textures/Green.png" id="23_ukxrl"]
+[ext_resource type="FontFile" uid="uid://jdakepf7xlh4" path="res://I-pixel-u.ttf" id="24_r5nax"]
+[ext_resource type="Script" uid="uid://cj6lt6vmwy0rx" path="res://Scenes/Upgrades/reroll.gd" id="26_nc0o6"]
+[ext_resource type="Texture2D" uid="uid://b2vxfw0ic8coh" path="res://Textures/Textures.png" id="27_ukxrl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ft22d"]
+shader = ExtResource("22_4suxo")
+shader_parameter/blur_radius = 8
+shader_parameter/blur_scale = 1.50000007125
+shader_parameter/darkness = 1.0000000475
+shader_parameter/desaturation = 0.0
+shader_parameter/fade_direction = 0
+shader_parameter/fade_cutoff = 1.0
+shader_parameter/fade_intensity = 10.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(25.292057, 55.239338)
+
+[sub_resource type="Gradient" id="Gradient_57qmd"]
+offsets = PackedFloat32Array(0, 0.9494048)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_yf5fn"]
+gradient = SubResource("Gradient_57qmd")
+
+[node name="Upgrades" type="Node" unique_id=1696548488 node_paths=PackedStringArray("spawns", "card_sfx", "hearts", "title", "description", "esc_timer")]
+script = ExtResource("1_j5lgr")
+common_cards = Array[PackedScene]([ExtResource("1_380rc"), ExtResource("3_whxph"), ExtResource("4_43a4u"), ExtResource("5_cchnt"), ExtResource("6_g8bea"), ExtResource("7_2kkay"), ExtResource("8_dfdu3"), ExtResource("9_vvqxv"), ExtResource("10_3jeyo")])
+rare_cards = Array[PackedScene]([ExtResource("11_e1ifv"), ExtResource("3_tffgv"), ExtResource("13_43a4u"), ExtResource("14_cchnt"), ExtResource("15_g8bea"), ExtResource("16_2kkay"), ExtResource("17_vvqxv"), ExtResource("18_4suxo")])
+epic_cards = Array[PackedScene]([ExtResource("3_1rh5n"), ExtResource("18_dfdu3"), ExtResource("21_ft22d")])
+extra_rare_cards = Array[PackedScene]([ExtResource("22_td23t"), ExtResource("23_tayxx"), ExtResource("11_t2wf3")])
+extra_epic_cards = Array[PackedScene]([ExtResource("11_73nkl")])
+spawns = NodePath("Spawns")
+card_sfx = NodePath("CardSFX")
+hearts = NodePath("Camera2D/Hearts")
+title = NodePath("Camera2D/Title")
+description = NodePath("Camera2D/Description")
+esc_timer = NodePath("ESCTimer")
+
+[node name="ShopBg" type="Sprite2D" parent="." unique_id=1360544449]
+texture = ExtResource("20_5quop")
+
+[node name="Shopkeeper" type="Sprite2D" parent="." unique_id=667591380]
+texture = ExtResource("20_ilut1")
+script = ExtResource("21_5quop")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=431949185]
+material = SubResource("ShaderMaterial_ft22d")
+offset_left = -120.0
+offset_top = -68.0
+offset_right = 120.0
+offset_bottom = 96.0
+mouse_filter = 2
+
+[node name="Spawns" type="Node" parent="." unique_id=726068406]
+
+[node name="1" type="Node2D" parent="Spawns" unique_id=1253167185]
+position = Vector2(-72, -16)
+
+[node name="2" type="Node2D" parent="Spawns" unique_id=499394803]
+position = Vector2(-24, -16)
+
+[node name="3" type="Node2D" parent="Spawns" unique_id=731428679]
+position = Vector2(24, -16)
+
+[node name="4" type="Node2D" parent="Spawns" unique_id=737850082]
+position = Vector2(72, -16)
+
+[node name="CardSFX" type="AudioStreamPlayer" parent="." unique_id=2058309169]
+stream = ExtResource("20_3jeyo")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="Reroll" type="Node2D" parent="." unique_id=1485529544 node_paths=PackedStringArray("upgrades", "sprite_2d", "title", "description", "audio_stream_player_2d", "other_description_idk")]
+position = Vector2(-101, -54)
+script = ExtResource("26_nc0o6")
+upgrades = NodePath("..")
+sprite_2d = NodePath("Sprite2D")
+title = NodePath("Title")
+description = NodePath("Description")
+audio_stream_player_2d = NodePath("AudioStreamPlayer2D")
+streams = Array[AudioStream]([ExtResource("22_r5nax"), ExtResource("23_a2pmt")])
+other_description_idk = NodePath("../Camera2D/Description")
+
+[node name="Sprite2D" type="Sprite2D" parent="Reroll" unique_id=1248409986]
+texture = ExtResource("27_ukxrl")
+region_enabled = true
+region_rect = Rect2(192, 184, 24, 16)
+
+[node name="Area2D" type="Area2D" parent="Reroll" unique_id=2045133741]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Reroll/Area2D" unique_id=25350646]
+position = Vector2(0, -0.5)
+scale = Vector2(0.9489145, 0.3077517)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Title" type="Label" parent="Reroll" unique_id=1895758975]
+offset_left = 17.0
+offset_right = 57.0
+offset_bottom = 23.0
+text = "Reroll"
+
+[node name="Description" type="Label" parent="Reroll" unique_id=534082674]
+offset_left = 17.0
+offset_top = 20.0
+offset_right = 57.0
+offset_bottom = 43.0
+text = "Spend 100 points to reroll the cards"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="Reroll" unique_id=1143216190]
+stream = ExtResource("22_r5nax")
+pitch_scale = 0.7
+max_polyphony = 5
+bus = &"SFX"
+
+[node name="Text" type="Sprite2D" parent="." unique_id=1602827606]
+position = Vector2(1.0000012, 38.923214)
+rotation = -1.5707964
+scale = Vector2(0.3036295, 284.25226)
+texture = SubResource("GradientTexture1D_yf5fn")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=102744366]
+zoom = Vector2(8, 8)
+
+[node name="Hearts" type="Node2D" parent="Camera2D" unique_id=1252234303]
+position = Vector2(25, -15)
+script = ExtResource("20_nyt7i")
+heart = ExtResource("21_0ma6k")
+
+[node name="Points" type="Node2D" parent="Camera2D" unique_id=827440134 node_paths=PackedStringArray("green", "label", "label_2")]
+script = ExtResource("22_nc0o6")
+green = NodePath("Green")
+label = NodePath("Label")
+label_2 = NodePath("Label2")
+
+[node name="Greenless" type="Sprite2D" parent="Camera2D/Points" unique_id=1634356907]
+visible = false
+modulate = Color(1, 0.49803922, 1, 1)
+position = Vector2(0, 48.5)
+scale = Vector2(6, 0.055)
+texture = ExtResource("23_ukxrl")
+
+[node name="Green" type="Sprite2D" parent="Camera2D/Points" unique_id=1493308294]
+visible = false
+position = Vector2(0, 48.5)
+scale = Vector2(6, 0.055)
+texture = ExtResource("23_ukxrl")
+
+[node name="Label" type="Label" parent="Camera2D/Points" unique_id=738706774]
+offset_left = 77.0
+offset_top = 53.0
+offset_right = 117.0
+offset_bottom = 65.0
+theme_override_fonts/font = ExtResource("24_r5nax")
+theme_override_font_sizes/font_size = 8
+text = "Level: 1"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Label2" type="Label" parent="Camera2D/Points" unique_id=2041583557]
+offset_left = -117.0
+offset_top = 53.0
+offset_right = -74.0
+offset_bottom = 65.0
+theme_override_fonts/font = ExtResource("24_r5nax")
+theme_override_font_sizes/font_size = 8
+text = "Pts: 44"
+vertical_alignment = 2
+
+[node name="Title" type="Label" parent="Camera2D" unique_id=1679108044]
+offset_left = -113.0
+offset_top = 20.0
+offset_right = 113.0
+offset_bottom = 43.0
+theme_override_fonts/font = ExtResource("24_r5nax")
+theme_override_font_sizes/font_size = 16
+text = "Blood Sacrifice"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="Camera2D" unique_id=1306836250]
+custom_minimum_size = Vector2(155.84, 26)
+offset_left = -76.0
+offset_top = 41.0
+offset_right = 81.0
+offset_bottom = 67.0
+theme_override_fonts/font = ExtResource("24_r5nax")
+theme_override_font_sizes/font_size = 8
+text = "Delete 2 red hearts to gain buffs to all of your stats. "
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ESCTimer" type="Timer" parent="." unique_id=307220050]
+one_shot = true
+
+[connection signal="stop_card" from="." to="Reroll" method="_on_upgrades_stop_card"]
+[connection signal="selected_text" from="Reroll" to="." method="_on_reroll_selected_text"]
+[connection signal="unselected" from="Reroll" to="." method="_on_reroll_unselected"]
+[connection signal="mouse_entered" from="Reroll/Area2D" to="Reroll" method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Reroll/Area2D" to="Reroll" method="_on_area_2d_mouse_exited"]
+[connection signal="timeout" from="ESCTimer" to="." method="_on_esc_timer_timeout"]

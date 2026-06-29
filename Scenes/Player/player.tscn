@@ -1,0 +1,223 @@
+[gd_scene format=3 uid="uid://leeg7xbbm814"]
+
+[ext_resource type="Script" uid="uid://in45lkgpmsvk" path="res://Scenes/Player/player.gd" id="1_a3d8c"]
+[ext_resource type="Texture2D" uid="uid://b2vxfw0ic8coh" path="res://Textures/Textures.png" id="1_uvnfx"]
+[ext_resource type="PackedScene" uid="uid://cgg1u2mlhmmns" path="res://Scenes/Enemies/Explotion/explotion.tscn" id="2_mtuoh"]
+[ext_resource type="Script" uid="uid://bnnk48ubtxynk" path="res://Scenes/Player/animated_sprite_2d.gd" id="3_xpcdj"]
+[ext_resource type="AudioStream" uid="uid://3imln1vigyhp" path="res://sounds/717768__1bob__death-sound.wav" id="5_htcer"]
+[ext_resource type="AudioStream" uid="uid://18tgparw314o" path="res://sounds/647286__geoff-bremner-audio__walk_wood_jump_clunk_boot.ogg" id="6_dd0ac"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(6, 4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3d8c"]
+atlas = ExtResource("1_uvnfx")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtuoh"]
+atlas = ExtResource("1_uvnfx")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htcer"]
+atlas = ExtResource("1_uvnfx")
+region = Rect2(24, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dd0ac"]
+atlas = ExtResource("1_uvnfx")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0u5uq"]
+atlas = ExtResource("1_uvnfx")
+region = Rect2(0, 8, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jlvik"]
+atlas = ExtResource("1_uvnfx")
+region = Rect2(0, 16, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gk6dx"]
+atlas = ExtResource("1_uvnfx")
+region = Rect2(8, 8, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jhyir"]
+atlas = ExtResource("1_uvnfx")
+region = Rect2(8, 16, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74mp2"]
+atlas = ExtResource("1_uvnfx")
+region = Rect2(24, 8, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oikmp"]
+atlas = ExtResource("1_uvnfx")
+region = Rect2(24, 16, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_06tpx"]
+atlas = ExtResource("1_uvnfx")
+region = Rect2(16, 8, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7g0yx"]
+atlas = ExtResource("1_uvnfx")
+region = Rect2(16, 16, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3d8c")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtuoh")
+}],
+"loop": 1,
+"name": &"idle_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htcer")
+}],
+"loop": 1,
+"name": &"idle_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dd0ac")
+}],
+"loop": 1,
+"name": &"idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0u5uq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jlvik")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gk6dx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhyir")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_74mp2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oikmp")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_06tpx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7g0yx")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(6, 4)
+
+[node name="Player" type="CharacterBody2D" unique_id=1857482001 node_paths=PackedStringArray("hurt", "invincible", "invi_animation", "hurt_sound", "animated_sprite_2d", "hurtbox", "neckless_timer", "steps")]
+slide_on_ceiling = false
+script = ExtResource("1_a3d8c")
+hurt = NodePath("Hurt")
+invincible = NodePath("Invincible")
+invi_animation = NodePath("InviAnimation")
+hurt_sound = NodePath("HurtSound")
+animated_sprite_2d = NodePath("AnimatedSprite2D")
+explotion = ExtResource("2_mtuoh")
+hurtbox = NodePath("Hurtbox")
+neckless_timer = NodePath("NecklessTimer")
+steps = NodePath("Steps")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=98148737]
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=304494530 node_paths=PackedStringArray("player")]
+position = Vector2(0, -2)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"idle_down"
+script = ExtResource("3_xpcdj")
+player = NodePath("..")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1440578008]
+collision_layer = 34
+collision_mask = 34
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=952038087]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Trapdoor" type="Area2D" parent="." unique_id=950434185]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trapdoor" unique_id=1283336021]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="NGPTrapdoor" type="Area2D" parent="." unique_id=2130358176]
+collision_layer = 64
+collision_mask = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NGPTrapdoor" unique_id=2066437316]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="BloodTrapdoor" type="Area2D" parent="." unique_id=90920181]
+collision_layer = 128
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BloodTrapdoor" unique_id=1037472091]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Hurt" type="Timer" parent="." unique_id=438624452]
+wait_time = 0.15
+one_shot = true
+
+[node name="Invincible" type="Timer" parent="." unique_id=2095089712]
+one_shot = true
+
+[node name="InviAnimation" type="Timer" parent="." unique_id=1107876500]
+wait_time = 0.06
+
+[node name="NecklessTimer" type="Timer" parent="." unique_id=1428867703]
+one_shot = true
+
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="." unique_id=1816526529]
+stream = ExtResource("5_htcer")
+volume_db = -7.0
+pitch_scale = 0.9
+bus = &"SFX"
+
+[node name="Steps" type="AudioStreamPlayer" parent="." unique_id=1022562583]
+stream = ExtResource("6_dd0ac")
+
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]
+[connection signal="area_entered" from="Trapdoor" to="." method="_on_trapdoor_area_entered"]
+[connection signal="area_entered" from="NGPTrapdoor" to="." method="_on_ngp_trapdoor_area_entered"]
+[connection signal="area_entered" from="BloodTrapdoor" to="." method="_on_blood_trapdoor_area_entered"]
+[connection signal="timeout" from="Invincible" to="." method="_on_invincible_timeout"]
+[connection signal="timeout" from="InviAnimation" to="." method="_on_invi_animation_timeout"]
+[connection signal="timeout" from="NecklessTimer" to="." method="_on_neckless_timer_timeout"]

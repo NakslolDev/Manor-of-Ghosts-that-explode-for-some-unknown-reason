@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dqt0p8kbtfrqs"]
+
+[ext_resource type="Script" uid="uid://cy5xpcmihvo7v" path="res://Scenes/FlashlightHitbox/flashligt_hitbox.gd" id="1_03auc"]
+
+[sub_resource type="Gradient" id="Gradient_467el"]
+offsets = PackedFloat32Array(0, 0.5122699, 1)
+colors = PackedColorArray(1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1)
+
+[node name="FlashligtHitbox" type="Area2D" unique_id=248202608 node_paths=PackedStringArray("collision_shape_2d", "cpu_particles_2d", "cpu_particles_2d_rainbow")]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_03auc")
+collision_shape_2d = NodePath("CollisionShape2D")
+cpu_particles_2d = NodePath("CPUParticles2D")
+cpu_particles_2d_rainbow = NodePath("CPUParticles2DRainbow")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=580958529]
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=2084275508]
+emitting = false
+amount = 5
+lifetime = 2.0
+explosiveness = 0.1
+randomness = 1.0
+lifetime_randomness = 0.5
+emission_shape = 4
+emission_points = PackedVector2Array(0, 0, 10, 0, 5, 5)
+emission_colors = PackedColorArray()
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 3.0
+angular_velocity_max = 50.0
+linear_accel_min = -1.0
+angle_max = 360.0
+
+[node name="CPUParticles2DRainbow" type="CPUParticles2D" parent="." unique_id=622901051]
+emitting = false
+amount = 5
+lifetime = 2.0
+explosiveness = 0.1
+randomness = 1.0
+lifetime_randomness = 0.5
+emission_shape = 4
+emission_points = PackedVector2Array(0, 0, 10, 0, 5, 5)
+emission_colors = PackedColorArray()
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 3.0
+angular_velocity_max = 50.0
+linear_accel_min = -1.0
+angle_max = 360.0
+color_ramp = SubResource("Gradient_467el")

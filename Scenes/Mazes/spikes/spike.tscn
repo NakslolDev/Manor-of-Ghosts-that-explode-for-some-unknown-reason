@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://34s8hlcfhs3h"]
+
+[ext_resource type="Texture2D" uid="uid://b2vxfw0ic8coh" path="res://Textures/Textures.png" id="1_iiowl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(6, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iiowl"]
+size = Vector2(4, 4)
+
+[node name="Spike" type="StaticBody2D" unique_id=1379088657]
+collision_layer = 32
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1469530980]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2009024326]
+texture = ExtResource("1_iiowl")
+region_enabled = true
+region_rect = Rect2(56, 24, 8, 8)
+
+[node name="No pass" type="StaticBody2D" parent="." unique_id=1474518105]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="No pass" unique_id=842048115]
+shape = SubResource("RectangleShape2D_iiowl")

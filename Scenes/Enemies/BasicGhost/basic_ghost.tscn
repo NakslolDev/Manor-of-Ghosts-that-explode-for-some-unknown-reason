@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://m0fuidkiqrkl"]
+
+[ext_resource type="Script" uid="uid://cglaxegvq6ugu" path="res://Scenes/Enemies/GhostAI.gd" id="1_d0mi0"]
+[ext_resource type="Texture2D" uid="uid://b2vxfw0ic8coh" path="res://Textures/Textures.png" id="2_d6dq6"]
+[ext_resource type="PackedScene" uid="uid://cgg1u2mlhmmns" path="res://Scenes/Enemies/Explotion/explotion.tscn" id="2_wanef"]
+[ext_resource type="PackedScene" uid="uid://0kbiife4agln" path="res://Scenes/Hearts/Red/red.tscn" id="3_iqggq"]
+[ext_resource type="PackedScene" uid="uid://dqxdfvwgiigk4" path="res://Scenes/Hearts/Blue/blue.tscn" id="4_r1jhd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wanef"]
+atlas = ExtResource("2_d6dq6")
+region = Rect2(0, 32, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wanef")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(6, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(9, 9)
+
+[node name="BasicGhost" type="CharacterBody2D" unique_id=689039390 node_paths=PackedStringArray("area", "sprite")]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_d0mi0")
+area = NodePath("Area")
+sprite = NodePath("AnimatedSprite2D")
+explotion = ExtResource("2_wanef")
+red_heart = ExtResource("3_iqggq")
+blue_heart = ExtResource("4_r1jhd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=781147785]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1186612452]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Area" type="Area2D" parent="." unique_id=461271262]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area" unique_id=670660462]
+shape = SubResource("RectangleShape2D_yf5fn")
