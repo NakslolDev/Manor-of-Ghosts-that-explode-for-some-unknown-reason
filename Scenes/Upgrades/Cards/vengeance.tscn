@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dbeqsu6evyumq" path="res://Scenes/Upgrades/card.gd" id="1_d4jts"]
 [ext_resource type="Texture2D" uid="uid://b2vxfw0ic8coh" path="res://Textures/Textures.png" id="2_eho6f"]
-[ext_resource type="Script" uid="uid://b5fx5c8egge64" path="res://Scenes/Upgrades/Cards/Number.gd" id="3_syscx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(22, 41)
@@ -30,8 +29,6 @@ offset_left = 17.0
 offset_right = 57.0
 offset_bottom = 23.0
 text = "Vengeance"
-script = ExtResource("3_syscx")
-variable = "time_attack"
 
 [node name="Description" type="Label" parent="." unique_id=1831661088]
 offset_left = 17.0

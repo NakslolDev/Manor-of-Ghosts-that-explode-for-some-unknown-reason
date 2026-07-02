@@ -136,7 +136,7 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(793, 83)
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
-text = "Idk just some nuances that never get fully explained. Mostly because there is no need to, but if you wanna be a nerd, go ahead.
+text = "Idk just some nuances that never get fully explained. Mostly because there is no need to, but if you wanna be a nerd, go ahead. 
 
 -\"You feel the urge to hurry up\":
 This message comes up after 60 seconds on a level. 45 on level 4 specificly. In level 1 doesnt appear. From that point on, every 5 seconds, the new ghosts that spawn are 10% faster. This is to keep you from stalling and getting points without advancing. Specially in round 4. If you dont like this, you can deactivate it with the cheat \"No Time Pressure\"
@@ -155,7 +155,7 @@ hp = 1 + floor / 3.0
 speed = floor * 2 (your starting speed is 30, so it is not that much)
 circular_speed = floor / 4.0 * [-1,1].pick_random() (positive means counterclockwise and ngative means clockwise)
 The king's are:
-hp = 75 + (floor - 10) * 5
+hp = 60 + (floor - 10) * 5
 speed = 15 + (floor - 10)
 Also, the health and speed of every ghost, calculated later:
 hp = hp * (1 + new game plus)
