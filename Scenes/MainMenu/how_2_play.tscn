@@ -152,8 +152,7 @@ offset_bottom = -24.0
 theme_override_colors/font_color = Color(0.6158285, 0.6158285, 0.6158285, 1)
 theme_override_fonts/font = ExtResource("10_ore2n")
 theme_override_font_sizes/font_size = 8
-text = "WASD to move
-(you can also use arrow keys)"
+text = "Use the left joystick to move"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -167,7 +166,7 @@ offset_bottom = 56.0
 theme_override_colors/font_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
 theme_override_fonts/font = ExtResource("10_ore2n")
 theme_override_font_sizes/font_size = 8
-text = "Use your mouse to control the flashlight"
+text = "Use the right joystick to control the flashlight"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -426,6 +425,31 @@ theme_override_font_sizes/font_size = 8
 text = "<- Return here"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="VirtualJoystickWASD" type="VirtualJoystick" parent="Screen" unique_id=30135153]
+offset_left = -96.0
+offset_top = -24.000002
+offset_right = 863.9999
+offset_bottom = 775.9999
+scale = Vector2(0.1, 0.1)
+joystick_mode = 1
+action_left = &"a"
+action_right = &"d"
+action_up = &"w"
+action_down = &"s"
+visibility_mode = 1
+
+[node name="VirtualJoystickLook" type="VirtualJoystick" parent="Screen" unique_id=269078768]
+offset_top = -24.000002
+offset_right = 959.9999
+offset_bottom = 775.9999
+scale = Vector2(0.1, 0.1)
+joystick_mode = 1
+action_left = &"LookLeft"
+action_right = &"LookRight"
+action_up = &"LookUp"
+action_down = &"LookDown"
+visibility_mode = 1
 
 [node name="Timer" type="Timer" parent="." unique_id=1226479433]
 

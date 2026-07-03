@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@export var movile := true
+
 var direction: float
 var last_direction: float
 @export var hurt: Timer
@@ -55,9 +57,14 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	last_direction = direction
-	var mouse_pos := get_global_mouse_position()
-	if mouse_pos != position:
-		direction = calcular_grados(mouse_pos, position)
+	if movile:
+		var direction_vector := Input.get_vector("LookLeft","LookRight","LookUp","LookDown")
+		if direction_vector != Vector2.ZERO:
+			direction = calcular_grados(direction_vector, Vector2.ZERO)
+	else:
+		var mouse_pos := get_global_mouse_position()
+		if mouse_pos != position:
+			direction = calcular_grados(mouse_pos, position)
 	
 	if PlayerStats.spin:
 		

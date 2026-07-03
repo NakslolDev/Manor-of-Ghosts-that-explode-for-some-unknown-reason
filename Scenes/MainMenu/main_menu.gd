@@ -10,6 +10,8 @@ func _ready() -> void:
 	ghost_ready()
 
 func _input(event: InputEvent) -> void:
+	return
+	@warning_ignore("unreachable_code")
 	if event.is_action_pressed("click"):
 		match (selection):
 			sct.PLAY:
@@ -32,7 +34,7 @@ func _input(event: InputEvent) -> void:
 func play() -> void:
 	if ignore_everything: return
 	ignore_everything = true
-	if ghost_type == "king":
+	if ghost_type == "king" and not one_selection:
 		ghost_sprite.play("king_laugh")
 		laugh.pitch_scale = randf_range(0.9, 1.2)
 		laugh.play()
@@ -58,69 +60,105 @@ func play() -> void:
 enum sct {NULL, PLAY, OPTIONS, HOW, CREDITS, EXIT, READ}
 var selection: sct = sct.NULL
 
+@export var one_selection := true
 func _on_play_area_2d_mouse_entered() -> void:
+	return
+	@warning_ignore("unreachable_code")
 	if ignore_everything: return
+	if selection == sct.PLAY or one_selection:
+		play()
+		return
 	selection = sct.PLAY
 	ghost_go_to(play_ghost_pos)
 	tween_selec(play_sprites)
+
 func _on_play_area_2d_mouse_exited() -> void:
 	if ignore_everything: return
-	if selection == sct.PLAY: selection = sct.NULL
 	ghost_go_away()
 	tween_unselec(play_sprites)
 
+
 func _on_opt_area_2d_mouse_entered() -> void:
+	return
+	@warning_ignore("unreachable_code")
 	if ignore_everything: return
+	if selection == sct.OPTIONS or one_selection:
+		scene_manager.to_options()
+		return
 	selection = sct.OPTIONS
 	ghost_go_to(opt_ghost_pos)
 	tween_selec(options_sprites)
+
 func _on_opt_area_2d_mouse_exited() -> void:
 	if ignore_everything: return
-	if selection == sct.OPTIONS: selection = sct.NULL
 	ghost_go_away()
 	tween_unselec(options_sprites)
 
+
 func _on_how_area_2d_mouse_entered() -> void:
+	return
+	@warning_ignore("unreachable_code")
 	if ignore_everything: return
+	if selection == sct.HOW or one_selection:
+		scene_manager.to_how2play()
+		return
 	selection = sct.HOW
 	ghost_go_to(how_ghost_pos)
 	tween_selec(how_sprites)
+
 func _on_how_area_2d_mouse_exited() -> void:
 	if ignore_everything: return
-	if selection == sct.HOW: selection = sct.NULL
 	ghost_go_away()
 	tween_unselec(how_sprites)
 
+
 func _on_cred_area_2d_mouse_entered() -> void:
+	return
+	@warning_ignore("unreachable_code")
 	if ignore_everything: return
+	if selection == sct.CREDITS or one_selection:
+		scene_manager.to_credits()
+		return
 	selection = sct.CREDITS
 	ghost_go_to(cred_ghost_pos)
 	tween_selec(credits_sprites)
+
 func _on_cred_area_2d_mouse_exited() -> void:
 	if ignore_everything: return
-	if selection == sct.CREDITS: selection = sct.NULL
 	ghost_go_away()
 	tween_unselec(credits_sprites)
 
+
 func _on_exit_area_2d_mouse_entered() -> void:
+	return
+	@warning_ignore("unreachable_code")
 	if ignore_everything: return
+	if selection == sct.EXIT or one_selection:
+		get_tree().quit()
+		return
 	selection = sct.EXIT
 	ghost_go_to(exit_ghost_pos)
 	tween_selec(exit_sprites)
+
 func _on_exit_area_2d_mouse_exited() -> void:
 	if ignore_everything: return
-	if selection == sct.EXIT: selection = sct.NULL
 	ghost_go_away()
 	tween_unselec(exit_sprites)
 
+
 func _on_read_area_2d_mouse_entered() -> void:
+	return
+	@warning_ignore("unreachable_code")
 	if ignore_everything: return
+	if selection == sct.READ or one_selection:
+		scene_manager.to_readme()
+		return
 	selection = sct.READ
 	ghost_go_to(read_ghost_pos, true)
 	tween_selec(readme_sprites, true)
+
 func _on_read_area_2d_mouse_exited() -> void:
 	if ignore_everything: return
-	if selection == sct.READ: selection = sct.NULL
 	ghost_go_away()
 	tween_unselec(readme_sprites)
 
@@ -175,3 +213,64 @@ func _on_button_button_down() -> void:
 	PlayerStats.default["compass"] = true
 	PlayerStats.cheats["skipping_rounds"] = true
 	scene_manager.to_options()
+
+
+func _on_play_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if ignore_everything: return
+	if not (event is InputEventScreenTouch and event.is_pressed()): return
+	if selection == sct.PLAY or one_selection:
+		play()
+		return
+	selection = sct.PLAY
+	ghost_go_to(play_ghost_pos)
+	tween_selec(play_sprites)
+
+func _on_opt_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if ignore_everything: return
+	if not (event is InputEventScreenTouch and event.is_pressed()): return
+	if selection == sct.OPTIONS or one_selection:
+		scene_manager.to_options()
+		return
+	selection = sct.OPTIONS
+	ghost_go_to(opt_ghost_pos)
+	tween_selec(options_sprites)
+
+func _on_how_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if ignore_everything: return
+	if not (event is InputEventScreenTouch and event.is_pressed()): return
+	if selection == sct.HOW or one_selection:
+		scene_manager.to_how2play()
+		return
+	selection = sct.HOW
+	ghost_go_to(how_ghost_pos)
+	tween_selec(how_sprites)
+
+func _on_cred_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if ignore_everything: return
+	if not (event is InputEventScreenTouch and event.is_pressed()): return
+	if selection == sct.CREDITS or one_selection:
+		scene_manager.to_credits()
+		return
+	selection = sct.CREDITS
+	ghost_go_to(cred_ghost_pos)
+	tween_selec(credits_sprites)
+
+func _on_exit_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if ignore_everything: return
+	if not (event is InputEventScreenTouch and event.is_pressed()): return
+	if selection == sct.EXIT or one_selection:
+		get_tree().quit()
+		return
+	selection = sct.EXIT
+	ghost_go_to(exit_ghost_pos)
+	tween_selec(exit_sprites)
+
+func _on_read_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if ignore_everything: return
+	if not (event is InputEventScreenTouch and event.is_pressed()): return
+	if selection == sct.READ or one_selection:
+		scene_manager.to_readme()
+		return
+	selection = sct.READ
+	ghost_go_to(read_ghost_pos, true)
+	tween_selec(readme_sprites, true)

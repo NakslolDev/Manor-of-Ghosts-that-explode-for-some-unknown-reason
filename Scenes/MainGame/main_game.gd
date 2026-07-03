@@ -102,3 +102,8 @@ func skip_round():
 		)
 		await get_tree().create_timer(2.0).timeout
 		scene_manager.trapdoor_found()
+
+
+func _on_button_pressed() -> void:
+	if not player.dead:
+		scene_manager.sudden_main_menu()

@@ -1,5 +1,8 @@
 extends Node2D
 
+var selection_number: int
+var upgrade_scene: Node
+
 enum type {
 	WIDEN, BRIGHTER, LONGER, HEAL, RED_HEART, BLUE_HEART, PERSONAL_BRIGHT, PERSONAL_BRIGHTER, FASTER, COMPASS,
 	RADAR, LINGER, BLOOD, KILL_HEAL, NECKLESS, CONCENTRATE, SHORT,
@@ -20,9 +23,18 @@ signal used
 func _ready() -> void:
 	title.visible = false
 	description.visible = false
+	
+	var area: Area2D = find_child("Area2D")
+	if area == null:
+		push_error("No se encontró ningún Area2D en " + name)
+		return
+	if not area.input_event.is_connected(_on_area_2d_input_event):
+		area.input_event.connect(_on_area_2d_input_event)
 
 
 func _input(event: InputEvent) -> void:
+	return
+	@warning_ignore("unreachable_code")
 	if event.is_action_pressed("click") and selected and not used_up and not stop:
 		aply_effect()
 		byebye()
@@ -113,15 +125,49 @@ signal unselected
 
 func _on_area_2d_mouse_entered() -> void:
 	if used_up or stop: return
+	return
+	@warning_ignore("unreachable_code")
+	if selected and upgrade_scene.selection == selection_number:
+		aply_effect()
+		byebye()
+		used_up = true
+		selected = false
+		used.emit()
+		return
 	selected = true
+	upgrade_scene.selection = selection_number
 	tweem_up()
 	selected_text.emit(title.text, description.text)
 
+func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if used_up or stop: return
+	if not (event is InputEventScreenTouch and event.is_pressed()): return
+	if selected and upgrade_scene.selection == selection_number:
+		aply_effect()
+		byebye()
+		used_up = true
+		selected = false
+		used.emit()
+		return
+	selected = true
+	upgrade_scene.selection = selection_number
+	tweem_up()
+	selected_text.emit(title.text, description.text)
+
+
 func _on_area_2d_mouse_exited() -> void:
 	if used_up or stop: return
+	return
+	@warning_ignore("unreachable_code")
 	selected = false
 	tweem_down()
 	unselected.emit()
+
+func tween_down_a_bit():
+	if used_up or stop: return
+	if not upgrade_scene.selection == selection_number:
+		selected = false
+		tweem_down()
 
 var stop := false
 func stop_everything():

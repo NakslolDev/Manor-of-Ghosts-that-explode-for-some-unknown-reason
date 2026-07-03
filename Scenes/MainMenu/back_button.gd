@@ -6,14 +6,21 @@ signal pressed
 var selected := false
 
 func _input(event: InputEvent) -> void:
+	return
+	@warning_ignore("unreachable_code")
 	if event.is_action_pressed("click") and selected:
 		pressed.emit()
 
 func _on_area_2d_mouse_entered() -> void:
+	pressed.emit()
+	return
+	@warning_ignore("unreachable_code")
 	selected = true
 	tweem_up()
 
 func _on_area_2d_mouse_exited() -> void:
+	return
+	@warning_ignore("unreachable_code")
 	selected = false
 	tweem_down()
 

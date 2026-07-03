@@ -2,6 +2,8 @@ extends Node
 
 var scene_manager: Node
 
+var selection: int = -1
+
 @export var common_cards: Array[PackedScene]
 @export var rare_cards: Array[PackedScene]
 @export var epic_cards: Array[PackedScene] 
@@ -132,6 +134,9 @@ func choose_cards():
 		new_card.used.connect(card_used)
 		new_card.selected_text.connect(_on_reroll_selected_text)
 		new_card.unselected.connect(_on_reroll_unselected)
+		new_card.upgrade_scene = self
+		new_card.selection_number = count + 1
+		tween_down_a_bit.connect(new_card.tween_down_a_bit)
 		stop_card.connect(new_card.stop_everything)
 		delete_cards.connect(new_card.delete)
 		
@@ -173,11 +178,13 @@ func finish_upgrading() -> void:
 @export var description: Label
 
 
+signal tween_down_a_bit
 func _on_reroll_selected_text(titletxt: String, descriptiontxt: String) -> void:
 	title.visible = true
 	description.visible = true
 	title.text = titletxt
 	description.text = descriptiontxt
+	tween_down_a_bit.emit()
 
 func _on_reroll_unselected() -> void:
 	title.visible = false
@@ -185,6 +192,8 @@ func _on_reroll_unselected() -> void:
 	
 @export var esc_timer: Timer
 func _input(event: InputEvent) -> void:
+	return
+	@warning_ignore("unreachable_code")
 	if cards_used == 2:
 		return
 	if event.is_action_pressed("esc"):

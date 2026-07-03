@@ -248,9 +248,9 @@ color_ramp = SubResource("Gradient_g4v7s")
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1560708037]
 material = SubResource("ShaderMaterial_57qmd")
 offset_left = -320.0
-offset_top = -320.0
+offset_top = -321.0
 offset_right = 320.0
-offset_bottom = 320.0
+offset_bottom = 319.0
 
 [node name="Oscuridad" type="Sprite2D" parent="." unique_id=1279746602 node_paths=PackedStringArray("player")]
 visible = false
@@ -376,6 +376,49 @@ theme_override_font_sizes/font_size = 8
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="VirtualJoystickWASD" type="VirtualJoystick" parent="Camera" unique_id=1877811876]
+offset_left = -96.0
+offset_top = -24.000002
+offset_right = 863.9999
+offset_bottom = 775.9999
+scale = Vector2(0.1, 0.1)
+joystick_mode = 1
+action_left = &"a"
+action_right = &"d"
+action_up = &"w"
+action_down = &"s"
+visibility_mode = 1
+
+[node name="VirtualJoystickLook" type="VirtualJoystick" parent="Camera" unique_id=67195432]
+offset_top = -24.000002
+offset_right = 959.9999
+offset_bottom = 775.9999
+scale = Vector2(0.1, 0.1)
+joystick_mode = 1
+action_left = &"LookLeft"
+action_right = &"LookRight"
+action_up = &"LookUp"
+action_down = &"LookDown"
+visibility_mode = 1
+
+[node name="BackButton" type="Node2D" parent="Camera" unique_id=1366739361]
+position = Vector2(-80, -40)
+
+[node name="Textures" type="Sprite2D" parent="Camera/BackButton" unique_id=870012434]
+position = Vector2(-6, -4)
+rotation = -1.5707964
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("7_n6wpf")
+region_enabled = true
+region_rect = Rect2(32, 0, 8, 8)
+
+[node name="Button" type="Button" parent="Camera/BackButton" unique_id=1152079748]
+modulate = Color(1, 1, 1, 0)
+offset_left = -16.0
+offset_top = -14.0
+offset_right = 2.0
+offset_bottom = 4.0
+
 [node name="SpawnTimer" type="Timer" parent="." unique_id=244115392]
 
 [node name="YouAreTakingTooLong" type="Timer" parent="." unique_id=1782675727]
@@ -384,6 +427,7 @@ vertical_alignment = 1
 one_shot = true
 
 [connection signal="hurted" from="Ysort/Player" to="Camera/Hearts" method="_on_player_hurted"]
+[connection signal="pressed" from="Camera/BackButton/Button" to="." method="_on_button_pressed"]
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="timeout" from="YouAreTakingTooLong" to="Ysort" method="_on_you_are_taking_too_long_timeout"]
 [connection signal="timeout" from="ESCTimer" to="." method="_on_esc_timer_timeout"]
