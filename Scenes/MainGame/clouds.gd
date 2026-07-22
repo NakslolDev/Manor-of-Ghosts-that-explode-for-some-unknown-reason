@@ -9,6 +9,7 @@ func _ready() -> void:
 	var fog: float = randf()
 	if PlayerStats.level == 1: fog = 0
 	
+	color_rect.visible = false
 	var mat := color_rect.material as ShaderMaterial
 	mat.set_shader_parameter("desaturation", fog)
 	

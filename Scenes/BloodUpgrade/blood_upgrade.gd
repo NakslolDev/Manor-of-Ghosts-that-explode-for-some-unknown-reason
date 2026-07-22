@@ -84,10 +84,7 @@ func _ready() -> void:
 			PlayerStats.blue_hearts += PlayerStats.max_health
 			PlayerStats.health = 0
 			PlayerStats.max_health = 0
-			if PlayerStats.radar_light + PlayerStats.linger_light > 7:
-				PlayerStats.radar_light += 15 - (PlayerStats.radar_light + PlayerStats.linger_light)
-			else:
-				PlayerStats.radar_light += 8 
+			PlayerStats.radar_light += min(8, 15 - (PlayerStats.radar_light + PlayerStats.linger_light))
 			cursed_2.text = "Sloth"
 
 

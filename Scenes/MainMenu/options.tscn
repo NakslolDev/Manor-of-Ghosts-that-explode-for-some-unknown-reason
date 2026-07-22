@@ -5,6 +5,7 @@
 [ext_resource type="Shader" uid="uid://4rw7stu11y1r" path="res://Shaders/blur.gdshader" id="3_knem0"]
 [ext_resource type="PackedScene" uid="uid://2wv382vinevv" path="res://Scenes/MainMenu/back_button.tscn" id="4_knem0"]
 [ext_resource type="FontFile" uid="uid://jdakepf7xlh4" path="res://I-pixel-u.ttf" id="5_knem0"]
+[ext_resource type="Script" uid="uid://ca4vbuih1ff51" path="res://Scenes/MainMenu/optimice.gd" id="6_sm2sv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4rjex"]
 shader = ExtResource("3_knem0")
@@ -89,6 +90,7 @@ text = "Master"
 horizontal_alignment = 1
 
 [node name="HSlider" type="HSlider" parent="EverythingIDK/Audio/Master" unique_id=1040578491]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 max_value = 2.0
 step = 0.1
@@ -106,6 +108,7 @@ text = "Music"
 horizontal_alignment = 1
 
 [node name="HSlider" type="HSlider" parent="EverythingIDK/Audio/Music" unique_id=527614617]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 max_value = 2.0
 step = 0.1
@@ -123,6 +126,7 @@ text = "SFX"
 horizontal_alignment = 1
 
 [node name="HSlider" type="HSlider" parent="EverythingIDK/Audio/SFX" unique_id=119675006]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 max_value = 2.0
 step = 0.1
@@ -144,6 +148,34 @@ layout_mode = 0
 offset_left = -20.0
 offset_top = 7.0
 offset_right = 286.0
+offset_bottom = 84.0
+
+[node name="Optimice" type="VBoxContainer" parent="EverythingIDK/Misc" unique_id=1346381703 node_paths=PackedStringArray("label_2")]
+layout_mode = 2
+alignment = 1
+script = ExtResource("6_sm2sv")
+label_2 = NodePath("Label2")
+
+[node name="Label" type="Label" parent="EverythingIDK/Misc/Optimice" unique_id=1001546617]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_knem0")
+theme_override_font_sizes/font_size = 64
+text = "Light"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="EverythingIDK/Misc/Optimice" unique_id=468772044]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_knem0")
+theme_override_font_sizes/font_size = 64
+text = "Normal"
+horizontal_alignment = 1
+
+[node name="LabelButton" type="Button" parent="EverythingIDK/Misc/Optimice/Label2" unique_id=912597109]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -20.0
+offset_top = -76.0
+offset_right = 288.0
 offset_bottom = 84.0
 
 [node name="Cheats" type="VBoxContainer" parent="EverythingIDK" unique_id=1660623453]
@@ -276,6 +308,7 @@ offset_bottom = 175.0
 [connection signal="drag_ended" from="EverythingIDK/Audio/Music/HSlider" to="." method="_on_music_h_slider_drag_ended"]
 [connection signal="drag_ended" from="EverythingIDK/Audio/SFX/HSlider" to="." method="_on_sfx_h_slider_drag_ended"]
 [connection signal="pressed" from="EverythingIDK/Misc/Window/WindowButton" to="." method="_on_window_button_pressed"]
+[connection signal="button_down" from="EverythingIDK/Misc/Optimice/Label2/LabelButton" to="EverythingIDK/Misc/Optimice" method="_on_label_button_button_down"]
 [connection signal="button_down" from="EverythingIDK/Cheats/HBoxContainer/VBoxContainer/Compass/CompassButton" to="." method="_on_compass_button_pressed"]
 [connection signal="button_down" from="EverythingIDK/Cheats/HBoxContainer/VBoxContainer/ExtraLives/ExtraLivesButton" to="." method="_on_extra_lives_button_button_down"]
 [connection signal="button_down" from="EverythingIDK/Cheats/HBoxContainer/VBoxContainer/NoTime/NoTimeButton" to="." method="_on_no_time_button_button_down"]

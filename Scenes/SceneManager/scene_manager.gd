@@ -21,6 +21,8 @@ enum scenes {MENU, GAME, UPGRADE, BLOOD_UPGRADE}
 var current: scenes
 
 func _ready() -> void:
+	Engine.max_fps = 60
+	
 	current_scene = main_menu.instantiate()
 	add_child(current_scene)
 	current = scenes.MENU

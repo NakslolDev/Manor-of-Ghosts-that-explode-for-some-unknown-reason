@@ -29,5 +29,7 @@ func _input(event: InputEvent) -> void:
 var hover := false
 func _on_area_2d_mouse_entered() -> void:
 	hover = true
+	explode()
+	can_explode = false
 func _on_area_2d_mouse_exited() -> void:
 	hover = false

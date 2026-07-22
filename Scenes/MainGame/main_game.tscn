@@ -54,21 +54,22 @@ offsets = PackedFloat32Array(0.1, 0.3, 0.7, 0.9)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 metadata/_snap_enabled = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_57qmd"]
-shader = ExtResource("29_cxrao")
-shader_parameter/desaturation = 0.0
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yf5fn"]
 shader = ExtResource("4_n6wpf")
+shader_parameter/grupo_pixeles = 10.0
 shader_parameter/circle_radius = 0.05
 shader_parameter/circle_fade = 0.3
 shader_parameter/circle_strength = 1.0
-shader_parameter/arc_count = 16
+shader_parameter/arc_count = 1
 shader_parameter/arc_radius = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/arc_fade = PackedFloat32Array(0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5)
 shader_parameter/arc_angle = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/arc_direction = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/arc_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+shader = ExtResource("29_cxrao")
+shader_parameter/desaturation = 1.0
 
 [sub_resource type="Gradient" id="Gradient_cqlkl"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -125,7 +126,7 @@ camera = NodePath("../../Camera")
 script = ExtResource("5_s0em3")
 flashlight_hitbox = ExtResource("5_lwwo0")
 player = NodePath("..")
-oscuridad = NodePath("../../../Oscuridad")
+oscuridad = NodePath("../../../OscuridadSubvewport/Oscuridad")
 circle = NodePath("Circle")
 main_flashlight = NodePath("MainFlashlight")
 
@@ -158,7 +159,7 @@ region_rect = Rect2(32, 8, 8, 8)
 
 [node name="Clouds" type="Node2D" parent="." unique_id=1089630337 node_paths=PackedStringArray("color_rect", "cloud_7")]
 script = ExtResource("26_ij68e")
-color_rect = NodePath("../ColorRect")
+color_rect = NodePath("../Camera/Desaturation")
 cloud_7 = NodePath("Cloud7")
 
 [node name="Cloud1" type="CPUParticles2D" parent="Clouds" unique_id=132929281]
@@ -245,25 +246,38 @@ initial_velocity_min = 3.0
 initial_velocity_max = 5.0
 color_ramp = SubResource("Gradient_g4v7s")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1560708037]
-material = SubResource("ShaderMaterial_57qmd")
-offset_left = -320.0
-offset_top = -321.0
-offset_right = 320.0
-offset_bottom = 319.0
+[node name="OscuridadSubvewport" type="SubViewport" parent="." unique_id=2091014422]
+disable_3d = true
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(640, 360)
+render_target_update_mode = 4
 
-[node name="Oscuridad" type="Sprite2D" parent="." unique_id=1279746602 node_paths=PackedStringArray("player")]
-visible = false
+[node name="Oscuridad" type="Sprite2D" parent="OscuridadSubvewport" unique_id=1279746602 node_paths=PackedStringArray("player", "oscuridad_subvewport", "oscuridad_vew")]
 material = SubResource("ShaderMaterial_yf5fn")
+position = Vector2(320, 180)
 scale = Vector2(20, 20)
 texture = ExtResource("5_poswc")
+region_rect = Rect2(6, 0, 10, 6)
 script = ExtResource("6_lblg6")
-player = NodePath("../Ysort/Player")
+player = NodePath("../../Ysort/Player")
+oscuridad_subvewport = NodePath("..")
+oscuridad_vew = NodePath("../../OscuridadVew")
+
+[node name="OscuridadVew" type="Sprite2D" parent="." unique_id=1140819502]
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1865420048 node_paths=PackedStringArray("player")]
 zoom = Vector2(10, 10)
 script = ExtResource("1_71xaw")
 player = NodePath("../Ysort/Player")
+
+[node name="Desaturation" type="ColorRect" parent="Camera" unique_id=1518901155]
+visible = false
+material = SubResource("ShaderMaterial_g4v7s")
+offset_left = -100.0
+offset_top = -57.0
+offset_right = 101.0
+offset_bottom = 56.0
 
 [node name="Hearts" type="Node2D" parent="Camera" unique_id=54271881]
 script = ExtResource("16_68p43")
@@ -378,7 +392,7 @@ vertical_alignment = 1
 
 [node name="VirtualJoystickWASD" type="VirtualJoystick" parent="Camera" unique_id=1877811876]
 offset_left = -96.0
-offset_top = -24.000002
+offset_top = -24.0
 offset_right = 863.9999
 offset_bottom = 775.9999
 scale = Vector2(0.1, 0.1)

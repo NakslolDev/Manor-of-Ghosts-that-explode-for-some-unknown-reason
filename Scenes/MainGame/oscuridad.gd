@@ -1,9 +1,31 @@
 extends Sprite2D
 
 @export var player: CharacterBody2D
+@export var oscuridad_subvewport: SubViewport
+@export var oscuridad_vew: Sprite2D
+
+func sacar_del_viewport():
+	var nuevo_padre := oscuridad_vew.get_parent()
+	var indice := oscuridad_vew.get_index()
+	oscuridad_subvewport.remove_child(self)
+	nuevo_padre.add_child(self)
+	nuevo_padre.move_child(self, indice)
+	
+	oscuridad_subvewport.queue_free()
+	oscuridad_vew.queue_free()
 
 func _ready() -> void:
 	visible = true
+	
+	if PlayerStats.default["optimice"] == 0:
+		call_deferred("sacar_del_viewport")
+	else:
+		var scale_factor: float = (4 - PlayerStats.default["optimice"])/3.0
+		oscuridad_subvewport.size = scale_factor * Vector2(1920,1080)
+		scale *= scale_factor
+		position = scale_factor/2.0 * Vector2(1920,1080)
+		oscuridad_vew.scale = 1.0/scale_factor * Vector2.ONE
+		oscuridad_vew.texture = oscuridad_subvewport.get_texture()
 
 var mat := self.material as ShaderMaterial
 
@@ -13,8 +35,11 @@ var ang: Array[float] = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
 var strg: Array[float] = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
 
 func _process(delta: float) -> void:
-
-	position = player.position
+	
+	if PlayerStats.default["optimice"] == 0:
+		position = player.position
+	else:
+		oscuridad_vew.position = player.position
 
 	dir[0] = 180 + player.direction
 
@@ -53,6 +78,7 @@ func _process(delta: float) -> void:
 	var angles := PackedFloat32Array(ang)
 	var strengths := PackedFloat32Array(strg)
 	
+	mat.set_shader_parameter("arc_count", PlayerStats.linger_light + PlayerStats.radar_light + 1)
 	mat.set_shader_parameter("arc_direction", directions)
 	mat.set_shader_parameter("arc_radius", radii)
 	mat.set_shader_parameter("arc_angle", angles)
