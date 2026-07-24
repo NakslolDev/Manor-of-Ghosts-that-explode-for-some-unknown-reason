@@ -45,7 +45,7 @@ func _process(delta: float) -> void:
 
 	rad[0] = PlayerStats.light_range
 	ang[0] = PlayerStats.light_arc
-	strg[0] = clamp(PlayerStats.light_power / PlayerStats.max_power, 0.1, 1.0)
+	strg[0] = clamp(PlayerStats.light_power / PlayerStats.max_power, 0.25, 1.0)
 
 	for i in PlayerStats.radar_light:
 		rad[i+1] = PlayerStats.light_range * 1.5
@@ -85,4 +85,4 @@ func _process(delta: float) -> void:
 	mat.set_shader_parameter("arc_strength", strengths)
 	
 	mat.set_shader_parameter("circle_radius", PlayerStats.circle_rad)
-	mat.set_shader_parameter("circle_strength", clamp(PlayerStats.circle_power / PlayerStats.max_power, 0.1, 1.0))
+	mat.set_shader_parameter("circle_strength", clamp(PlayerStats.circle_power / PlayerStats.max_power, 0.25, 1.0))
