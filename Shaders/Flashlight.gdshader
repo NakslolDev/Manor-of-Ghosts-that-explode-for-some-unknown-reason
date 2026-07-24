@@ -2,6 +2,8 @@ shader_type canvas_item;
 
 const int MAX_ARCS = 16;
 
+uniform float grupo_pixeles = 1.0;
+
 //----------------------------------
 // AGUJERO CENTRAL
 //----------------------------------
@@ -32,17 +34,17 @@ void fragment()
     // POSICIÓN EN PIXELES DEL SPRITE
     //----------------------------------
 
-    vec2 sprite_size =
-        vec2(
-            1.0 / TEXTURE_PIXEL_SIZE.x,
-            1.0 / TEXTURE_PIXEL_SIZE.y
-        );
+	vec2 sprite_size =
+		vec2(
+			1.0 / TEXTURE_PIXEL_SIZE.x,
+			1.0 / TEXTURE_PIXEL_SIZE.y
+		);
 
-    vec2 center = sprite_size * 0.5;
+	vec2 center = sprite_size * 0.5;
 
-    vec2 pos = UV * sprite_size;
+	vec2 pos = UV * sprite_size;
 
-    vec2 local = pos - center;
+	vec2 local = pos - center;
 
     float dist = length(local);
 
@@ -79,7 +81,7 @@ void fragment()
     // ARCOS
     //----------------------------------
 
-    for (int i = 0; i < MAX_ARCS; i++)
+    for (int i = 0; i < arc_count; i++)
     {
         if (i >= arc_count)
             break;

@@ -18,6 +18,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lu62f"]
 shader = ExtResource("6_pnwbf")
+shader_parameter/grupo_pixeles = 1.0
 shader_parameter/circle_radius = 0.3
 shader_parameter/circle_fade = 0.5
 shader_parameter/circle_strength = 1.0
@@ -60,7 +61,7 @@ camera = NodePath("../../Camera")
 script = ExtResource("4_j8dr7")
 flashlight_hitbox = ExtResource("5_d35yg")
 player = NodePath("..")
-oscuridad = NodePath("../../../Oscuridad")
+oscuridad = NodePath("../../../SubViewport/Oscuridad")
 circle = NodePath("Circle")
 main_flashlight = NodePath("MainFlashlight")
 
@@ -69,13 +70,24 @@ circle = true
 
 [node name="MainFlashlight" parent="Ysort/Player/Flashlights" unique_id=920612020 instance=ExtResource("5_d35yg")]
 
-[node name="Oscuridad" type="Sprite2D" parent="." unique_id=1814100779 node_paths=PackedStringArray("player")]
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1729203448]
+disable_3d = true
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="Oscuridad" type="Sprite2D" parent="SubViewport" unique_id=1814100779 node_paths=PackedStringArray("player", "oscuridad_subvewport", "oscuridad_vew")]
 visible = false
 material = SubResource("ShaderMaterial_lu62f")
 scale = Vector2(20, 20)
 texture = ExtResource("7_x6h7h")
 script = ExtResource("8_rh8nd")
-player = NodePath("../Ysort/Player")
+player = NodePath("../../Ysort/Player")
+oscuridad_subvewport = NodePath("..")
+oscuridad_vew = NodePath("../../OscuridadVew")
+
+[node name="OscuridadVew" type="Sprite2D" parent="." unique_id=1377314606]
 
 [node name="Spawns" type="Node" parent="." unique_id=1430217005]
 

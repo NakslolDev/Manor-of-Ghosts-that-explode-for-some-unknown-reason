@@ -8,6 +8,7 @@ var cheats := {
 }
 
 var default := {
+	"optimice": 1,
 	"max_health": 5,
 	"health": 5,
 	"blue_hearts": 0,
