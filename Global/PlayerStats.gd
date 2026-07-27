@@ -149,8 +149,8 @@ func new_game_plus():
 
 	max_power += round(float(points) / 10.0) / 100.0
 	points = 0
-	light_power = 0.5 + 0.2 * NGP
-	circle_power = 0.3 + 0.1 * NGP
+	light_power = 0.5 + 0.3 * NGP
+	circle_power = 0.3 + 0.2 * NGP
 	NGP += 1
 
 func _ready() -> void:

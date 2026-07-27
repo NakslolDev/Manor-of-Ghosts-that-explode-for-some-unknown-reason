@@ -121,6 +121,7 @@ other_text = NodePath("../Camera/OtherText")
 
 [node name="Player" parent="Ysort" unique_id=1857482001 node_paths=PackedStringArray("camera") instance=ExtResource("1_nkfpu")]
 camera = NodePath("../../Camera")
+click = 3
 
 [node name="Flashlights" type="Node2D" parent="Ysort/Player" unique_id=1968817496 node_paths=PackedStringArray("player", "oscuridad", "circle", "main_flashlight")]
 script = ExtResource("5_s0em3")
