@@ -137,12 +137,14 @@ theme_override_constants/separation = 60
 alignment = 1
 
 [node name="Window" type="Label" parent="EverythingIDK/Misc" unique_id=618582433]
+visible = false
 layout_mode = 2
 theme_override_fonts/font = ExtResource("5_knem0")
 theme_override_font_sizes/font_size = 64
 text = "Windowed"
 
 [node name="WindowButton" type="Button" parent="EverythingIDK/Misc/Window" unique_id=111107643]
+visible = false
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = -20.0

@@ -128,7 +128,7 @@ func new_game_plus():
 			blue_hearts = 0
 			health = 1
 			max_health = 1
-			light_arc *= 0.3
+			light_arc *= 0.5
 			circle_rad *= 0.5
 			light_power *= 2
 
@@ -149,8 +149,8 @@ func new_game_plus():
 
 	max_power += round(float(points) / 10.0) / 100.0
 	points = 0
-	light_power = 0.5 + 0.2 * NGP
-	circle_power = 0.3 + 0.1 * NGP
+	light_power = 0.5 + 0.3 * NGP
+	circle_power = 0.3 + 0.2 * NGP
 	NGP += 1
 
 func _ready() -> void:
