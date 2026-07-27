@@ -118,6 +118,8 @@ func reset_all():
 		set(stat, default[stat])
 
 func new_game_plus():
+	NGP += 1
+	
 	var exceptions := ["max_power", "compass","kills","points","NGP","total_points","cursed"]
 	for stat in default.keys():
 		if not exceptions.has(stat):
@@ -149,9 +151,8 @@ func new_game_plus():
 
 	max_power += round(float(points) / 10.0) / 100.0
 	points = 0
-	light_power = 0.5 + 0.3 * NGP
-	circle_power = 0.3 + 0.2 * NGP
-	NGP += 1
+	light_power = 0.5 + 0.2 * NGP
+	circle_power = 0.3 + 0.1 * NGP
 
 func _ready() -> void:
 	reset_all()
