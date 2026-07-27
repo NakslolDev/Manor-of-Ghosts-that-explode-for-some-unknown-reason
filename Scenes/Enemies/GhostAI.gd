@@ -18,7 +18,7 @@ func _ready() -> void:
 	sprite.play("default")
 	
 	hp += hp * PlayerStats.NGP
-	speed += speed * PlayerStats.NGP * 0.5
+	speed += speed * PlayerStats.NGP * 0.25
 	
 	if PlayerStats.cursed == PlayerStats.curses.GREED:
 		points *= 2
@@ -74,10 +74,16 @@ func die(drop_hearts := true):
 	
 	if not player.dead:
 		PlayerStats.kills += 1
-		PlayerStats.points += points
-		PlayerStats.level_points += points
-		PlayerStats.total_points += points
-		PlayerStats.upgrade()
+		var chance_points: float = 1.1 #para evitar cosas raras con floats
+		if PlayerStats.points > 1000:
+			chance_points = 0.5
+		if PlayerStats.points > 2000:
+			chance_points = 0.25
+		if randf_range(0, 1) <= chance_points:
+			PlayerStats.points += points
+			PlayerStats.level_points += points
+			PlayerStats.total_points += points
+			PlayerStats.upgrade()
 
 	var explode = explotion.instantiate()
 	explode.position = position

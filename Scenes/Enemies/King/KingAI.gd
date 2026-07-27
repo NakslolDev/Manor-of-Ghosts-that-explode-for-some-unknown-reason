@@ -28,7 +28,6 @@ func _ready() -> void:
 	speed += (PlayerStats.level - 10)
 	
 	hp += hp * PlayerStats.NGP
-	speed += speed * PlayerStats.NGP * 0.5
 	
 	attack.start(randi_range(5,15))
 

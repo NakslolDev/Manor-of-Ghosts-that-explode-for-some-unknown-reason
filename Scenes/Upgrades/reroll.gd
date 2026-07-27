@@ -22,7 +22,7 @@ func _ready():
 		cost = 0
 		description.text = "Spend 0 points to reroll the... Hey, that is not fair!"
 	else:
-		cost = 20 * (PlayerStats.level - 1)
+		cost = 10 + 15 * (PlayerStats.level - 2)
 		description.text = "Spend " + str(cost) + " points to reroll the cards"
 	
 	title.visible = false
