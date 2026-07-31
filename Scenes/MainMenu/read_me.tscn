@@ -143,10 +143,10 @@ This message comes up after 60 seconds on a level. 45 on level 4 specificly. In 
 
 -Reroll prices: 
 IKD here is the formula
-cost = 20 * (floor - 1) * 2 ^ times rerolled
+cost = 10 + 15 * (floor - 2) * 2 ^ times rerolled
 the \"times rerolled\" only acounts for that time, so it will reset for the next floor
 
--Extra flashlights: This include radar lights and linger lights. You can only have 15 at a time. Also, their power is half your flashlight power.
+-Extra flashlights: This include radar lights and linger lights. You can only have 15 at a time. Also, their power is half your flashlight power, so if they have the same brightness as the main flashlight (not strenght), it means you have maxed the strenght
 
 -Power: You start with 0.4 + 0.2 * new game plus amount of power. The power's unit of measurement is hp / second (in game is is %, so 130% power would be 1.3). If you shine with different lights, the one with the highest power is the only one that will do damage (Unless you use stack).  Altho you can only get double the max power of base power, you can still go further temporally with power spin or protection neckless.
 
@@ -159,7 +159,7 @@ hp = 60 + (floor - 10) * 5
 speed = 15 + (floor - 10)
 Also, the health and speed of every ghost, calculated later:
 hp = hp * (1 + new game plus)
-speed = speed * (1 + new game plus * 0.5)
+speed = speed * (1 + new game plus * 0.25) (except king)
 
 -The statue moves 3 times faster through walls. This is so that it is usually in the way and not in the wall. It also has a huge light detection colition, so it stops moving way before you can see it.
 
@@ -169,7 +169,7 @@ speed = speed * (1 + new game plus * 0.5)
 
 -Blood to Upgrades, if you have more than 1 red heart and more than 1 empty heart, it will take from you one of each. This is a bit mean, since you cant just get rid of the empty hearts to keep the good ones. I think one of each is fair.
 
--Extra yellow upgrades are added to the blue's pool (so they are the same rarity) once you defeat the king or enter new game +. The \"fuse lights\" only will grant 0.25 of your power for each light (Each one has 0.5 of your power, so you only loose half of their power). The time attack will grant up to 200 points per upgrade, going down linearly and ending in 0 points after 60 seconds. The vengeance doesnt explode the king, that would be too much.
+-Extra yellow upgrades are added to the blue's pool (so they are the same rarity) once you defeat the king or enter new game +. The \"fuse lights\" only will grant 0.25 of your power for each light (Each one has 0.5 of your power, so you only get half of their power). The time attack will grant up to 200 points per upgrade, going down linearly and ending in 0 points after 60 seconds. The vengeance doesnt explode the king, that would be too much.
 There is a rainbow one, stack, added to the purple's pool. It just makes more lights do damage at the same time. If you have one upgrade, then 2 lights at once, always the strongest ones (hitting the enemy of course). If you have 2 upgrades, then 3 lights. This sounds like a worse version of \"fuse lights\", since you have to line them up, but there is no damage cap, only power cap, so you can indeed do lots of damage. The shader doesnt stack tho. That would have been cool but no time left :(
 
 -\"Screams echoes from far below\":
