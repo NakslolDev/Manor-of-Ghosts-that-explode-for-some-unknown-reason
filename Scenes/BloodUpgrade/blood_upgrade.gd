@@ -22,7 +22,7 @@ func _ready() -> void:
 	
 	song.play()
 	
-	PlayerStats.cursed = [PlayerStats.curses.GLASS, PlayerStats.curses.GREED, PlayerStats.curses.TANK, PlayerStats.blue_hearts].pick_random()
+	PlayerStats.cursed = [PlayerStats.curses.GLASS, PlayerStats.curses.GREED, PlayerStats.curses.TANK, PlayerStats.curses.BLUE].pick_random()
 	
 	timer.start(1.0)
 	await timer.timeout
